@@ -1,0 +1,24 @@
+📊 [Weekly Dashboard Audit] Querying YouTube Analytics API v2 & Data API v3...
+✅ Weekly dashboard audit saved to 'channel_strategy.json' and 'performance_report.json'.
+📊 *WEEKLY YOUTUBE DASHBOARD AUDIT*
+• *7-Day Views:* 543 (-70.7% WoW)
+• *Watch Time:* 53 min (-68.6% WoW)
+• *Avg Retention:* 52.87% (16s avg)
+• *Subs Gained (7d):* +0 (`0.0` subs / 1k views)
+
+🏆 *28-Day Leaders:*
+• *Most Seen:* Football‑Field Roar From the Deep Ocean #Shorts (635 views)
+• *Best Retention:* Super‑Cold Brine Wiped Out a 3‑Minute Ocean Vortex #Shorts (129.33% APV)
+• *Long-Form Candidate:* Super‑Cold Brine Wiped Out a 3‑Minute Ocean Vortex #Shorts (Ready in `longform_expansion_ideas.json`)
+
+📉 *Retention Curve Updates:*
+• *3s Hook Hold:* Winners `135.3%` vs Weak `100.8%`
+• *Drop-off Guard:* Steepest drop ~`5s` · 50% bail ~`8s`
+• *Sweet-Spot Target:* `25s` (`56-65` words)
+
+🎯 *Topic & Trigger Updates:*
+• *Next Niche Focus:* Dark Psychology & Mind Perception Glitches
+• *Topic Diversity:* `49/100` (Muted repeats: `ocean, brine, vortex, roar, rescue, mine`)
+• *Peak Days (2x slots):* Saturday, Friday, Sunday
+• *Cadence Mode:* `balanced` | Breakout Bonus: `False`
+📲 Weekly dashboard report sent to Telegram!
