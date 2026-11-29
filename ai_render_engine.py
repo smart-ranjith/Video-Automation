@@ -376,6 +376,160 @@ class DiffusionAIVideoGenerator:
     def to_clip(self) -> VideoClip:
         return VideoClip(self.render_frame, duration=self.duration)
 
+
+# ---------------------------------------------------------------------------
+# Procedural Motion-Graphic Scene Cards (Counter, Bar Chart, Before/After, Quote)
+# Inspired by Rady Reel Kit's 11 scene types & 3 visual styles (neon/print/bold)
+# ---------------------------------------------------------------------------
+class MotionGraphicCardGenerator:
+    """Renders animated 1080x1920 motion-graphic scene clips with PIL + NumPy."""
+
+    THEMES = {
+        "neon": {
+            "bg": (10, 14, 24),
+            "card": (20, 27, 46),
+            "accent": (0, 230, 255),
+            "accent2": (255, 215, 0),
+            "text": (245, 248, 255),
+            "muted": (150, 165, 195),
+        },
+        "print": {
+            "bg": (244, 239, 230),
+            "card": (255, 255, 255),
+            "accent": (214, 58, 42),
+            "accent2": (28, 28, 30),
+            "text": (22, 22, 24),
+            "muted": (110, 105, 98),
+        },
+        "bold": {
+            "bg": (16, 16, 20),
+            "card": (32, 32, 38),
+            "accent": (255, 215, 0),
+            "accent2": (255, 75, 75),
+            "text": (255, 255, 255),
+            "muted": (175, 175, 185),
+        },
+    }
+
+    def __init__(
+        self,
+        card_type: str = "counter",
+        duration: float = 2.5,
+        fps: int = 24,
+        theme: str = "neon",
+        payload: dict | None = None,
+    ):
+        self.card_type = card_type
+        self.duration = max(0.5, float(duration))
+        self.fps = fps
+        self.t = self.THEMES.get(theme, self.THEMES["neon"])
+        self.payload = payload or {}
+        self.w, self.h = 1080, 1920
+
+    @staticmethod
+    def _font(size: int):
+        from PIL import ImageFont
+        for name in ("arialbd.ttf", "impact.ttf", "DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"):
+            try:
+                return ImageFont.truetype(name, size)
+            except Exception:
+                continue
+        return ImageFont.load_default()
+
+    @staticmethod
+    def _ease_out_cubic(p: float) -> float:
+        p = max(0.0, min(1.0, p))
+        return 1.0 - (1.0 - p) ** 3
+
+    @staticmethod
+    def _wrap(text: str, max_chars: int = 24) -> list[str]:
+        words = (text or "").split()
+        lines, cur = [], []
+        for w in words:
+            if sum(len(x) for x in cur) + len(cur) + len(w) <= max_chars:
+                cur.append(w)
+            else:
+                if cur:
+                    lines.append(" ".join(cur))
+                cur = [w]
+        if cur:
+            lines.append(" ".join(cur))
+        return lines or [""]
+
+    def render_frame(self, t: float) -> np.ndarray:
+        from PIL import Image, ImageDraw
+        progress = self._ease_out_cubic(t / min(1.2, self.duration * 0.7))
+        img = Image.new("RGB", (self.w, self.h), self.t["bg"])
+        draw = ImageDraw.Draw(img)
+
+        # Subtle grid lines for depth
+        grid_col = tuple(min(255, c + 10) for c in self.t["bg"])
+        for gx in range(0, self.w, 120):
+            draw.line([(gx, 0), (gx, self.h)], fill=grid_col, width=1)
+        for gy in range(0, self.h, 120):
+            draw.line([(0, gy), (self.w, gy)], fill=grid_col, width=1)
+
+        # Card container in upper-middle safe zone (never collides with captions at y=1120)
+        card_box = [90, 320, 990, 960]
+        draw.rounded_rectangle(card_box, radius=36, fill=self.t["card"], outline=self.t["accent"], width=4)
+
+        if self.card_type == "counter":
+            target = float(self.payload.get("target", 100))
+            suffix = str(self.payload.get("suffix", "%"))
+            label = str(self.payload.get("label", "KEY METRIC")).upper()
+            val = target * progress
+            val_str = f"{int(round(val)):,}{suffix}" if target >= 10 else f"{val:.1f}{suffix}"
+            draw.text((540, 460), label[:32], font=self._font(44), fill=self.t["muted"], anchor="mm")
+            draw.text((540, 640), val_str, font=self._font(150), fill=self.t["accent"], anchor="mm")
+            bar_w = int(740 * progress)
+            draw.rounded_rectangle([170, 810, 910, 836], radius=13, fill=self.t["bg"])
+            if bar_w > 20:
+                draw.rounded_rectangle([170, 810, 170 + bar_w, 836], radius=13, fill=self.t["accent2"])
+
+        elif self.card_type == "bar_chart":
+            title = str(self.payload.get("title", "COMPARISON")).upper()
+            bars = self.payload.get("bars") or [("Group A", 35), ("Group B", 92)]
+            draw.text((540, 400), title[:30], font=self._font(44), fill=self.t["text"], anchor="mm")
+            y0 = 490
+            max_val = max((b[1] for b in bars), default=100) or 100
+            for idx, (lbl, val) in enumerate(bars[:4]):
+                y = y0 + idx * 110
+                draw.text((150, y), str(lbl)[:22], font=self._font(32), fill=self.t["muted"])
+                fill_w = int(760 * (val / max_val) * progress)
+                draw.rounded_rectangle([150, y + 42, 910, y + 78], radius=14, fill=self.t["bg"])
+                col = self.t["accent"] if idx == len(bars[:4]) - 1 else self.t["accent2"]
+                if fill_w > 20:
+                    draw.rounded_rectangle([150, y + 42, 150 + fill_w, y + 78], radius=14, fill=col)
+
+        elif self.card_type == "before_vs_after":
+            before = str(self.payload.get("before", "BEFORE"))
+            after = str(self.payload.get("after", "AFTER"))
+            draw.text((540, 410), "BEFORE", font=self._font(36), fill=self.t["accent2"], anchor="mm")
+            draw.text((540, 480), before[:32], font=self._font(52), fill=self.t["muted"], anchor="mm")
+            line_w = int(680 * progress)
+            draw.line([(540 - line_w // 2, 600), (540 + line_w // 2, 600)], fill=self.t["accent"], width=6)
+            draw.text((540, 710), "AFTER", font=self._font(36), fill=self.t["accent"], anchor="mm")
+            draw.text((540, 790), after[:32], font=self._font(56), fill=self.t["text"], anchor="mm")
+
+        else:  # quote / statement
+            quote = str(self.payload.get("quote", "THE TRUTH WAS HIDDEN."))
+            author = str(self.payload.get("author", "")).strip()
+            lines = self._wrap(quote, max_chars=22)[:4]
+            bar_h = int(340 * progress)
+            draw.rectangle([150, 440, 166, 440 + bar_h], fill=self.t["accent"])
+            y = 470
+            for ln in lines:
+                draw.text((200, y), ln, font=self._font(58), fill=self.t["text"])
+                y += 80
+            if author:
+                draw.text((200, 860), f"— {author[:32]}", font=self._font(36), fill=self.t["muted"])
+
+        return np.array(img)
+
+    def to_clip(self) -> VideoClip:
+        return VideoClip(self.render_frame, duration=self.duration)
+
+
 # ---------------------------------------------------------------------------
 # Simple demonstration helper (run directly from the module)
 # ---------------------------------------------------------------------------

@@ -23,7 +23,7 @@ import moviepy.audio.fx.all as afx
 from google_auth_oauthlib.flow import InstalledAppFlow
 from google.auth.transport.requests import Request
 import base64
-from ai_render_engine import ProceduralAIVideoGenerator, AIVideoEngine
+from ai_render_engine import ProceduralAIVideoGenerator, AIVideoEngine, MotionGraphicCardGenerator
 from cinemind_engine import (
     CreativeBrief,
     determine_creative_direction,
@@ -1991,6 +1991,7 @@ def assemble_video(dynamic_sfx_map, brief=None, strategy=None, series_badge=None
         sentence_boundaries.append(voice_audio.duration)
 
     clips = []
+    scene_durations = []
     current_time = 0
     media_index = 0
     boundary_index = 0
@@ -2062,11 +2063,23 @@ def assemble_video(dynamic_sfx_map, brief=None, strategy=None, series_badge=None
                 palette = brief.color_palette
                 clip = AIVideoEngine.apply_ai_flicker(warped_clip).fl(lambda gf, t: apply_cinematic_color_grade(safe_color_grade(gf, t), palette)).set_start(current_time)
             else:
-                clip = ColorClip(size=(1080, 1920), color=(10, 14, 22)).set_duration(clip_dur).set_start(current_time)
+                # Procedural motion-graphic fallback card instead of blank solid frame
+                try:
+                    card_title = getattr(brief, "title", None) or "UNEXPLAINED ANOMALY"
+                    clip = MotionGraphicCardGenerator(
+                        card_type="quote",
+                        duration=clip_dur,
+                        fps=24,
+                        theme="neon",
+                        payload={"quote": card_title},
+                    ).to_clip().set_start(current_time)
+                except Exception:
+                    clip = ColorClip(size=(1080, 1920), color=(10, 14, 22)).set_duration(clip_dur).set_start(current_time)
         
         if current_time > 0 and clip_dur > 0.5:
             clip = clip.crossfadein(0.2) # Smooth visual blend to complement the audio overlap
         clips.append(clip)
+        scene_durations.append(round(clip_dur, 3))
         
         # 5. Add procedural glitch transitions & sound cues on the cuts
         if has_sfx and current_time > 0: 
@@ -2168,6 +2181,7 @@ def assemble_video(dynamic_sfx_map, brief=None, strategy=None, series_badge=None
                 h.close()
             except Exception:
                 pass
+    return scene_durations
 
 # --- 5. UPLOAD & SYNDICATION ---
 def get_public_url(video_file):
@@ -2692,8 +2706,21 @@ async def main():
     save_community_post(content)
     
     # CineMind Departments A, C, D, E: Assemble timeline, grade, active phrase typography & series badge
-    assemble_video(dynamic_sfx_map, brief=brief, strategy=strategy, series_badge=series_badge)
-    
+    scene_durations = assemble_video(dynamic_sfx_map, brief=brief, strategy=strategy, series_badge=series_badge)
+
+    # 6-Point Pre-Upload Quality Gate (hook, pacing, mobile readability, clean claims, captions, render)
+    try:
+        from tools.quality_gate import run_quality_gate, print_quality_gate_report
+        qg = run_quality_gate(
+            content,
+            video_path="final_short.mp4",
+            words_path="words.json",
+            scene_durations=scene_durations,
+        )
+        print_quality_gate_report(qg)
+    except Exception as _qg_err:
+        print(f"⚠️ Quality gate skipped: {_qg_err}")
+
     vid_id, aff_link = upload_to_youtube("final_short.mp4", content, credentials)
     if vid_id:
         post_auto_comment(vid_id, content["script"], aff_link, credentials, preset_comment=content.get("pinned_comment"))
