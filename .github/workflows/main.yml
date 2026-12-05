@@ -6,8 +6,10 @@ on:
     # Using off-peak minutes (:45, :15) to completely avoid GitHub's top-of-hour (:00) scheduler queue congestion.
     # 1) 05:45 UTC = 11:15 AM IST (Generates & publishes by ~11:35 AM IST for midday/lunch peak)
     # 2) 11:15 UTC = 4:45 PM IST  (Generates & publishes by ~5:05 PM IST, prime 90-min buffer before 6:30-9PM evening surge)
+    # 3) 16:35 UTC = 10:05 PM IST (Catch-up safety slot: analytics gate runs this ONLY if earlier crons were dropped/skipped)
     - cron: '45 5 * * *'
     - cron: '15 11 * * *'
+    - cron: '35 16 * * *'
   push:
     branches: [main]
   workflow_dispatch:        # manual trigger from GitHub Actions UI or mobile
@@ -19,6 +21,10 @@ on:
 
 permissions:
   contents: write   # needed so the workflow can commit topic_history.json etc back to the repo
+
+concurrency:
+  group: shorts-factory-main
+  cancel-in-progress: false
 
 jobs:
   run-factory:
@@ -85,8 +91,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add generator_run.log 2>/dev/null || true
+          [ -e generator_run.log ] && git add generator_run.log || true
           git diff --staged --quiet || git commit -m "Capture generator run log [skip ci]"
+          git pull --rebase origin main || true
           git push || echo "Nothing to push"
 
       - name: Commit updated state files back to repo
@@ -94,6 +101,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add topic_history.json cliffhanger.json channel_strategy.json performance_report.json viewer_requests.json packaging_ab_test.json longform_expansion_ideas.json thumbnail_b.jpg community_poll.txt 2>/dev/null || true
+          for f in topic_history.json cliffhanger.json channel_strategy.json performance_report.json viewer_requests.json packaging_ab_test.json longform_expansion_ideas.json thumbnail_b.jpg community_poll.txt quality_gate_report.json; do
+            if [ -e "$f" ] || git ls-files --error-unmatch "$f" >/dev/null 2>&1; then
+              git add -A -- "$f"
+            fi
+          done
           git diff --staged --quiet || git commit -m "Update pipeline state files [skip ci]"
+          git pull --rebase origin main || true
           git push || echo "Nothing to push"

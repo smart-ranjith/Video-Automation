@@ -851,32 +851,32 @@ def should_trigger_generation(event_name="schedule", current_utc_hour=None, now_
     today_name = now_ist.strftime("%A")
     peak_days = tp.get("peak_days", [])
     cadence_mode = tp.get("cadence_mode", "balanced")
-
-    if cadence_mode == "surge" or today_name in peak_days:
-        return True, f"{today_name} is a Peak/Surge day ({cadence_mode}); all daily slots active."
-
-    # Off-peak day: guarantee at least 1 upload per day even if GitHub Actions cron is delayed
-    # past 15:59 UTC. Only throttle the secondary slot if today already has an upload.
     utc_hour = current_utc_hour if current_utc_hour is not None else utc_now.hour
-    if 9 <= utc_hour <= 15:
-        return True, f"Primary daily high-yield slot on {today_name} (focusing quota on prime watch window)."
 
     today_utc_str = utc_now.strftime("%Y-%m-%d")
     today_ist_str = now_ist.strftime("%Y-%m-%d")
     history = load_json_safe(TOPIC_HISTORY_FILE, [])
-    uploaded_today = any(
-        isinstance(h, dict) and h.get("date") in (today_utc_str, today_ist_str)
-        for h in history[-10:]
+    uploads_today = sum(
+        1 for h in history[-15:]
+        if isinstance(h, dict) and h.get("date") in (today_utc_str, today_ist_str)
     )
-    if not uploaded_today:
+
+    if uploads_today == 0:
         return True, (
             f"No upload recorded yet for {today_name} ({today_ist_str}); "
-            f"allowing delayed/catch-up slot at UTC {utc_hour:02d}:xx so the day is not skipped."
+            f"allowing slot at UTC {utc_hour:02d}:xx so daily cadence never skips a day."
         )
 
-    return False, (
-        f"{today_name} is an off-peak day and already has an upload today; "
-        f"skipping extra slot (UTC {utc_hour:02d}:xx) to concentrate reach on prime slot."
+    daily_cap = 2 if (cadence_mode == "surge" or today_name in peak_days) else 1
+    if uploads_today >= daily_cap:
+        return False, (
+            f"{today_name} already reached its daily target ({uploads_today}/{daily_cap} upload(s) recorded today); "
+            f"skipping extra/catch-up slot at UTC {utc_hour:02d}:xx."
+        )
+
+    return True, (
+        f"{today_name} is a Peak/Surge day ({cadence_mode}) with {uploads_today}/{daily_cap} upload(s) so far; "
+        f"allowing second daily slot."
     )
 
 

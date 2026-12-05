@@ -99,10 +99,44 @@ GEMINI_MODELS = [
 
 GROQ_MODELS = [
     "openai/gpt-oss-120b",
+    "qwen/qwen3-32b",
+    "meta-llama/llama-4-scout-17b-16e-instruct",
+    "moonshotai/kimi-k2-instruct",
     "llama-3.3-70b-versatile",
     "openai/gpt-oss-20b",
     "llama-3.1-8b-instant",
 ]
+
+_RESOLVED_GROQ_MODELS = None
+
+
+def _get_active_groq_models(groq_key):
+    """Discover currently active text/chat models from Groq /models once per process."""
+    global _RESOLVED_GROQ_MODELS
+    if _RESOLVED_GROQ_MODELS is not None:
+        return _RESOLVED_GROQ_MODELS
+    try:
+        r = requests.get(
+            "https://api.groq.com/openai/v1/models",
+            headers={"Authorization": f"Bearer {groq_key}"},
+            timeout=5,
+        )
+        if r.status_code == 200:
+            skip_tokens = ("whisper", "guard", "tts", "orpheus", "safeguard")
+            live_ids = {
+                m["id"]
+                for m in r.json().get("data", [])
+                if m.get("id") and not any(tok in m["id"].lower() for tok in skip_tokens)
+            }
+            if live_ids:
+                prioritized = [m for m in GROQ_MODELS if m in live_ids]
+                extras = sorted(m for m in live_ids if m not in prioritized)
+                _RESOLVED_GROQ_MODELS = prioritized + extras[:4]
+                return _RESOLVED_GROQ_MODELS
+    except Exception:
+        pass
+    _RESOLVED_GROQ_MODELS = list(GROQ_MODELS)
+    return _RESOLVED_GROQ_MODELS
 
 # Circuit-breaker: flipped True once a daily/quota 429 occurs in this process
 _GEMINI_QUOTA_EXHAUSTED = False
@@ -682,7 +716,7 @@ def generate_text_with_fallback(prompt, temperature=0.8):
 
     groq_key = os.environ.get("GROQ_API_KEY")
     if groq_key:
-        for model_name in GROQ_MODELS:
+        for model_name in _get_active_groq_models(groq_key):
             try:
                 r = requests.post(
                     "https://api.groq.com/openai/v1/chat/completions",
@@ -751,68 +785,78 @@ def generate_script_via_groq_fallback(prompt, tags_string, tavily_query=None, sa
     if search_context:
         full_prompt = f"Current trending context from live web search:\n{search_context}\n\n{prompt}"
 
-    for idx, model_name in enumerate(GROQ_MODELS):
-        try:
-            print(f"🧠 Falling back to Groq ({model_name}) for script generation...")
-            payload = {
-                "model": model_name,
-                "messages": [{"role": "user", "content": full_prompt}],
-                "temperature": 0.75 if idx == 0 else 0.9,
-                "max_tokens": 4096,
-                "response_format": {"type": "json_object"},
-            }
-            r = requests.post(
-                "https://api.groq.com/openai/v1/chat/completions",
-                headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
-                json=payload,
-                timeout=90,
-            )
-            if r.status_code != 200:
-                print(f"⚠️ Groq fallback ({model_name}) failed: {r.status_code} - {r.text[:300]}")
-                # If json_validate_failed or other 400 format error, retry without json_object constraint
-                if "json_validate_failed" in r.text or r.status_code == 400:
-                    print(f"🔄 Retrying Groq ({model_name}) with max_tokens 4096 without json_object constraint...")
-                    retry_payload = {
-                        "model": model_name,
-                        "messages": [{"role": "user", "content": full_prompt + "\n\nCRITICAL: Provide ONLY valid JSON inside ```json ... ``` codeblock. Do not include extra commentary."}],
-                        "temperature": 0.8,
-                        "max_tokens": 4096,
-                    }
-                    r = requests.post(
-                        "https://api.groq.com/openai/v1/chat/completions",
-                        headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
-                        json=retry_payload,
-                        timeout=90,
-                    )
-            if r.status_code != 200:
-                print(f"⚠️ Groq fallback ({model_name}) final attempt failed: {r.status_code} - {r.text[:300]}")
-                continue
-            raw_text = r.json()["choices"][0]["message"]["content"]
-            data = extract_json_object(raw_text)
-            data["script"] = clean_script_retention(data.get("script", ""))
-            data["title"], data["thumbnail_text"] = lint_title_thumbnail_pair(data.get("title", ""), data.get("thumbnail_text", ""))
+    active_models = _get_active_groq_models(groq_key)
+    best_candidate = None
 
-            # Reject duplicate/saturated topic drafts on earlier models when fallbacks remain
-            collides, col_reason = _has_topic_collision(data.get("title", ""), saturated_themes, avoid_topics)
-            if collides and idx < len(GROQ_MODELS) - 1:
-                print(f"🔄 Rejecting repetitive draft '{data.get('title')}' ({col_reason}); retrying next model for fresh subject...")
-                full_prompt += f"\n\nCRITICAL REJECTION: Do NOT use the topic '{data.get('title')}' ({col_reason}). Invent a 100% DIFFERENT subject."
-                continue
+    for idx, model_name in enumerate(active_models):
+        for attempt in range(2 if idx == 0 else 1):
+            try:
+                print(f"🧠 Falling back to Groq ({model_name}, attempt {attempt + 1}) for script generation...")
+                payload = {
+                    "model": model_name,
+                    "messages": [{"role": "user", "content": full_prompt}],
+                    "temperature": 0.75 if (idx == 0 and attempt == 0) else 0.9,
+                    "max_tokens": 4096,
+                    "response_format": {"type": "json_object"},
+                }
+                r = requests.post(
+                    "https://api.groq.com/openai/v1/chat/completions",
+                    headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
+                    json=payload,
+                    timeout=90,
+                )
+                if r.status_code != 200:
+                    print(f"⚠️ Groq fallback ({model_name}) failed: {r.status_code} - {r.text[:300]}")
+                    # If json_validate_failed or other 400 format error, retry without json_object constraint
+                    if "json_validate_failed" in r.text or r.status_code == 400:
+                        print(f"🔄 Retrying Groq ({model_name}) with max_tokens 4096 without json_object constraint...")
+                        retry_payload = {
+                            "model": model_name,
+                            "messages": [{"role": "user", "content": full_prompt + "\n\nCRITICAL: Provide ONLY valid JSON inside ```json ... ``` codeblock. Do not include extra commentary."}],
+                            "temperature": 0.85,
+                            "max_tokens": 4096,
+                        }
+                        r = requests.post(
+                            "https://api.groq.com/openai/v1/chat/completions",
+                            headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
+                            json=retry_payload,
+                            timeout=90,
+                        )
+                if r.status_code != 200:
+                    print(f"⚠️ Groq fallback ({model_name}) final attempt failed: {r.status_code} - {r.text[:300]}")
+                    break
+                raw_text = r.json()["choices"][0]["message"]["content"]
+                data = extract_json_object(raw_text)
+                data["script"] = clean_script_retention(data.get("script", ""))
+                data["title"], data["thumbnail_text"] = lint_title_thumbnail_pair(data.get("title", ""), data.get("thumbnail_text", ""))
 
-            h_score, h_props = score_script_hook(data.get("script", ""))
-            print(f"🎯 CineMind Hook Retention Score: {h_score}/100 {h_props}")
-            variants = data.get("title_variants")
-            if variants and isinstance(variants, list):
-                print("📊 CineMind A/B Title Candidates:")
-                for v in variants:
-                    if isinstance(v, dict):
-                        v["title"] = optimize_title(v.get("title", ""))
-                        print(f"   [{v.get('type', 'Variant')}] {v['title']}")
-            print(f"✅ Groq fallback succeeded using {model_name}.")
-            return data
-        except Exception as e:
-            print(f"⚠️ Groq fallback ({model_name}) error: {e}")
-    return None
+                if best_candidate is None and data.get("script"):
+                    best_candidate = data
+
+                # Reject duplicate/saturated topic drafts when another attempt/model remains
+                collides, col_reason = _has_topic_collision(data.get("title", ""), saturated_themes, avoid_topics)
+                has_more_tries = (idx == 0 and attempt == 0) or (idx < len(active_models) - 1)
+                if collides and has_more_tries:
+                    print(f"🔄 Rejecting repetitive draft '{data.get('title')}' ({col_reason}); retrying for fresh subject...")
+                    full_prompt += f"\n\nCRITICAL REJECTION: Do NOT use the topic '{data.get('title')}' ({col_reason}). Invent a 100% DIFFERENT subject."
+                    continue
+
+                h_score, h_props = score_script_hook(data.get("script", ""))
+                print(f"🎯 CineMind Hook Retention Score: {h_score}/100 {h_props}")
+                variants = data.get("title_variants")
+                if variants and isinstance(variants, list):
+                    print("📊 CineMind A/B Title Candidates:")
+                    for v in variants:
+                        if isinstance(v, dict):
+                            v["title"] = optimize_title(v.get("title", ""))
+                            print(f"   [{v.get('type', 'Variant')}] {v['title']}")
+                print(f"✅ Groq fallback succeeded using {model_name}.")
+                return data
+            except Exception as e:
+                print(f"⚠️ Groq fallback ({model_name}) error: {e}")
+    if best_candidate is not None:
+        print(f"⚠️ Returning best valid Groq draft ('{best_candidate.get('title')}') after collision retries.")
+    return best_candidate
 
 def _quality_gate_rewrite_if_needed(data, tags_string, strategy=None):
     """
