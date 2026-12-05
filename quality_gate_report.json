@@ -5,12 +5,12 @@
   "checks": {
     "strong_hook": {
       "passed": false,
-      "detail": "verdict=43/100 (WEAK), weakest=CURIOSITY",
+      "detail": "verdict=48/100 (WEAK), weakest=CURIOSITY",
       "fix": "cut the half of the sentence that answers itself"
     },
     "steady_pacing": {
       "passed": true,
-      "detail": "14 scenes, max=2.60s",
+      "detail": "15 scenes, max=2.60s",
       "fix": ""
     },
     "mobile_readable": {
@@ -20,17 +20,17 @@
     },
     "clean_claims": {
       "passed": true,
-      "detail": "words=59, placeholder=none",
+      "detail": "words=57, placeholder=none",
       "fix": ""
     },
     "word_by_word_captions": {
       "passed": true,
-      "detail": "59 timed word tokens in words.json",
+      "detail": "57 timed word tokens in words.json",
       "fix": ""
     },
     "render_ready": {
       "passed": true,
-      "detail": "final_short.mp4: 39.9 MB",
+      "detail": "final_short.mp4: 33.0 MB",
       "fix": ""
     }
   }
