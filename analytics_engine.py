@@ -855,14 +855,28 @@ def should_trigger_generation(event_name="schedule", current_utc_hour=None, now_
     if cadence_mode == "surge" or today_name in peak_days:
         return True, f"{today_name} is a Peak/Surge day ({cadence_mode}); all daily slots active."
 
-    # Off-peak day: focus on the primary pre-evening peak slot (around 10-14 UTC / 15-19 IST)
+    # Off-peak day: guarantee at least 1 upload per day even if GitHub Actions cron is delayed
+    # past 15:59 UTC. Only throttle the secondary slot if today already has an upload.
     utc_hour = current_utc_hour if current_utc_hour is not None else utc_now.hour
     if 9 <= utc_hour <= 15:
         return True, f"Primary daily high-yield slot on {today_name} (focusing quota on prime watch window)."
 
+    today_utc_str = utc_now.strftime("%Y-%m-%d")
+    today_ist_str = now_ist.strftime("%Y-%m-%d")
+    history = load_json_safe(TOPIC_HISTORY_FILE, [])
+    uploaded_today = any(
+        isinstance(h, dict) and h.get("date") in (today_utc_str, today_ist_str)
+        for h in history[-10:]
+    )
+    if not uploaded_today:
+        return True, (
+            f"No upload recorded yet for {today_name} ({today_ist_str}); "
+            f"allowing delayed/catch-up slot at UTC {utc_hour:02d}:xx so the day is not skipped."
+        )
+
     return False, (
-        f"{today_name} is an off-peak day (Peak days: {', '.join(peak_days)}); "
-        f"skipping secondary morning slot (UTC {utc_hour:02d}:xx) to concentrate reach on prime slot."
+        f"{today_name} is an off-peak day and already has an upload today; "
+        f"skipping extra slot (UTC {utc_hour:02d}:xx) to concentrate reach on prime slot."
     )
 
 
