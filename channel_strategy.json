@@ -1,33 +1,33 @@
 {
-  "last_analyzed_at": "2026-11-29T13:40:01Z",
-  "next_due_at": "2026-12-06T13:40:01Z",
+  "last_analyzed_at": "2026-12-06T13:49:58Z",
+  "next_due_at": "2026-12-13T13:49:58Z",
   "channel": {
     "channel_title": "Interesting_Facts_Daily",
-    "total_views": 5820,
-    "subscribers": 4,
-    "video_count": 181
+    "total_views": 6736,
+    "subscribers": 6,
+    "video_count": 189
   },
   "weekly_kpis": {
     "current_7d": {
-      "views": 543,
-      "watch_minutes": 53,
-      "avg_view_duration_sec": 16,
-      "avg_view_percentage": 52.87,
+      "views": 189,
+      "watch_minutes": 15,
+      "avg_view_duration_sec": 11,
+      "avg_view_percentage": 46.88,
+      "subscribers_gained": 0,
+      "likes": 1,
+      "shares": 0
+    },
+    "previous_7d": {
+      "views": 655,
+      "watch_minutes": 58,
+      "avg_view_duration_sec": 15,
+      "avg_view_percentage": 52.45,
       "subscribers_gained": 0,
       "likes": 9,
       "shares": 0
     },
-    "previous_7d": {
-      "views": 1854,
-      "watch_minutes": 169,
-      "avg_view_duration_sec": 15,
-      "avg_view_percentage": 56.78,
-      "subscribers_gained": 0,
-      "likes": 22,
-      "shares": 0
-    },
-    "views_delta_pct": -70.7,
-    "watch_minutes_delta_pct": -68.6
+    "views_delta_pct": -71.1,
+    "watch_minutes_delta_pct": -74.1
   },
   "top_high_seen": [
     {
@@ -75,15 +75,15 @@
       "viral_score": 37.61
     },
     {
-      "video_id": "9Hr2kS5m07g",
-      "title": "Super\u2011Cold Brine Silences 150\u2011Decibel Ocean Roar #Shorts",
+      "video_id": "27Am9h0SGK4",
+      "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts",
       "views": 225,
-      "watch_minutes": 27,
-      "avg_view_duration_sec": 15,
-      "avg_view_percentage": 51.11,
-      "duration_sec": 31,
+      "watch_minutes": 31,
+      "avg_view_duration_sec": 32,
+      "avg_view_percentage": 129.33,
+      "duration_sec": 25,
       "subscribers_gained": 0,
-      "viral_score": 50.24
+      "viral_score": 70.81
     }
   ],
   "top_watch_time": [
@@ -101,13 +101,13 @@
     {
       "video_id": "27Am9h0SGK4",
       "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts",
-      "views": 224,
+      "views": 225,
       "watch_minutes": 31,
       "avg_view_duration_sec": 32,
       "avg_view_percentage": 129.33,
       "duration_sec": 25,
       "subscribers_gained": 0,
-      "viral_score": 70.77
+      "viral_score": 70.81
     },
     {
       "video_id": "15uszoFe2-U",
@@ -147,24 +147,35 @@
     {
       "video_id": "27Am9h0SGK4",
       "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts",
-      "views": 224,
+      "views": 225,
       "watch_minutes": 31,
       "avg_view_duration_sec": 32,
       "avg_view_percentage": 129.33,
       "duration_sec": 25,
       "subscribers_gained": 0,
-      "viral_score": 70.77
+      "viral_score": 70.81
+    },
+    {
+      "video_id": "1Np3LqdIuVo",
+      "title": "12 Miners Trapped: Underground Mine Rescue #Shorts",
+      "views": 43,
+      "watch_minutes": 2,
+      "avg_view_duration_sec": 27,
+      "avg_view_percentage": 110.97,
+      "duration_sec": 25,
+      "subscribers_gained": 0,
+      "viral_score": 40.81
     },
     {
       "video_id": "S0SCzfOShb8",
       "title": "Atacama's 3\u2011Minute Flash & Vanishing Plasma Vortex #Shorts",
-      "views": 28,
+      "views": 29,
       "watch_minutes": 2,
       "avg_view_duration_sec": 21,
       "avg_view_percentage": 92.06,
       "duration_sec": 23,
       "subscribers_gained": 0,
-      "viral_score": 40.24
+      "viral_score": 39.8
     },
     {
       "video_id": "Kt6oqI5_0VE",
@@ -187,17 +198,6 @@
       "duration_sec": 27,
       "subscribers_gained": 0,
       "viral_score": 39.57
-    },
-    {
-      "video_id": "US5WPjJvjyw",
-      "title": "Super\u2011Cold Brine Wiped Out a 30\u2011m Ocean Vortex in 3 #Shorts",
-      "views": 155,
-      "watch_minutes": 11,
-      "avg_view_duration_sec": 14,
-      "avg_view_percentage": 59.98,
-      "duration_sec": 25,
-      "subscribers_gained": 0,
-      "viral_score": 37.66
     }
   ],
   "weakest_performers": [
@@ -235,26 +235,26 @@
       "viral_score": 37.61
     },
     {
-      "video_id": "-D18_h2tdwI",
-      "title": "Football\u2011Field Roar From the Deep Ocean #Shorts",
-      "views": 635,
-      "watch_minutes": 43,
-      "avg_view_duration_sec": 9,
-      "avg_view_percentage": 39.07,
-      "duration_sec": 25,
-      "subscribers_gained": 1,
-      "viral_score": 89.92
+      "video_id": "Y7r6FpxXqZA",
+      "title": "Impossible Mine Rescue: 90 Minutes to Survive #Shorts",
+      "views": 23,
+      "watch_minutes": 0,
+      "avg_view_duration_sec": 10,
+      "avg_view_percentage": 37.59,
+      "duration_sec": 27,
+      "subscribers_gained": 0,
+      "viral_score": 25.67
     },
     {
-      "video_id": "_o_Y3sh0ceQ",
-      "title": "500\u2011km Abyss Roar Baffles Scientists #Shorts",
-      "views": 242,
-      "watch_minutes": 24,
-      "avg_view_duration_sec": 13,
-      "avg_view_percentage": 44.37,
-      "duration_sec": 31,
+      "video_id": "VBfibldXc6Q",
+      "title": "12\u2011Minute Deadly Quarry Collapse Escape #Shorts",
+      "views": 62,
+      "watch_minutes": 2,
+      "avg_view_duration_sec": 8,
+      "avg_view_percentage": 38.06,
+      "duration_sec": 22,
       "subscribers_gained": 0,
-      "viral_score": 44.48
+      "viral_score": 20.78
     }
   ],
   "retention_insights": {
@@ -340,27 +340,37 @@
   "traffic_sources_28d": [
     {
       "source": "SHORTS",
-      "views": 3175,
-      "watch_minutes": 275
+      "views": 3439,
+      "watch_minutes": 293
     },
     {
       "source": "YT_SEARCH",
-      "views": 171,
-      "watch_minutes": 12
+      "views": 199,
+      "watch_minutes": 13
     },
     {
       "source": "YT_CHANNEL",
-      "views": 34,
-      "watch_minutes": 7
+      "views": 36,
+      "watch_minutes": 8
     },
     {
       "source": "YT_OTHER_PAGE",
-      "views": 25,
+      "views": 26,
       "watch_minutes": 1
     },
     {
       "source": "SUBSCRIBER",
       "views": 5,
+      "watch_minutes": 0
+    },
+    {
+      "source": "EXT_URL",
+      "views": 1,
+      "watch_minutes": 0
+    },
+    {
+      "source": "HASHTAGS",
+      "views": 1,
       "watch_minutes": 0
     },
     {
@@ -372,38 +382,38 @@
   "weekday_performance": [
     {
       "day": "Saturday",
-      "avg_views": 210.2,
-      "avg_watch_minutes": 16.2,
-      "avg_retention_pct": 18.8,
-      "score": 303.3
+      "avg_views": 219.2,
+      "avg_watch_minutes": 16.6,
+      "avg_retention_pct": 33.4,
+      "score": 335.8
     },
     {
       "day": "Friday",
-      "avg_views": 192.4,
-      "avg_watch_minutes": 17.8,
-      "avg_retention_pct": 23.3,
-      "score": 298.5
+      "avg_views": 206,
+      "avg_watch_minutes": 18.2,
+      "avg_retention_pct": 28.7,
+      "score": 321.8
     },
     {
       "day": "Sunday",
-      "avg_views": 85.5,
-      "avg_watch_minutes": 9.5,
-      "avg_retention_pct": 17.8,
-      "score": 150.2
+      "avg_views": 106.7,
+      "avg_watch_minutes": 11.5,
+      "avg_retention_pct": 25.6,
+      "score": 191.1
     },
     {
       "day": "Thursday",
-      "avg_views": 59.8,
-      "avg_watch_minutes": 3.8,
-      "avg_retention_pct": 37.5,
-      "score": 131.4
+      "avg_views": 68.5,
+      "avg_watch_minutes": 4.3,
+      "avg_retention_pct": 46.4,
+      "score": 155.4
     },
     {
       "day": "Wednesday",
-      "avg_views": 33,
+      "avg_views": 33.8,
       "avg_watch_minutes": 2.7,
-      "avg_retention_pct": 41.1,
-      "score": 105.3
+      "avg_retention_pct": 44.5,
+      "score": 111.2
     },
     {
       "day": "Tuesday",
@@ -414,10 +424,10 @@
     },
     {
       "day": "Monday",
-      "avg_views": 24,
+      "avg_views": 24.2,
       "avg_watch_minutes": 1.3,
-      "avg_retention_pct": 21.8,
-      "score": 62.0
+      "avg_retention_pct": 19.7,
+      "score": 59.1
     }
   ],
   "topic_diversity": {
@@ -427,19 +437,19 @@
       "brine",
       "vortex",
       "roar",
-      "rescue",
-      "mine",
-      "collapse",
+      "brain",
+      "glitch",
+      "mind",
       "football",
       "field",
       "wiped"
     ]
   },
   "active_archetype": {
-    "id": "dark_psychology",
-    "label": "Dark Psychology & Mind Perception Glitches",
-    "tavily_query": "viral psychology tricks optical illusions human brain memory hacks trending",
-    "prompt_directive": "Focus on mind-bending psychology tricks, subconscious persuasion, or sensory/visual brain glitches where viewers feel compelled to pause or replay to test themselves."
+    "id": "true_survival",
+    "label": "High-Stakes True Survival & Impossible Escapes",
+    "tavily_query": "unbelievable true survival stories impossible rescues real life escapes",
+    "prompt_directive": "Focus on intense real-life survival against impossible odds, ticking-clock rescues, or brilliant true heists told moment-by-moment with escalating stakes."
   },
   "trigger_policy": {
     "cadence_mode": "balanced",
@@ -465,6 +475,6 @@
       ]
     ],
     "breakout_bonus_dispatch": false,
-    "breakout_reason": "Top performer 'Super\u2011Cold Brine Silences 150\u2011Decibel Ocean Roar #Shorts' flagged, but theme tokens ['brine', 'ocean', 'roar'] are saturated; pivoting to 'Dark Psychology & Mind Perception Glitches' instead."
+    "breakout_reason": ""
   }
 }

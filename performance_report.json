@@ -1,32 +1,32 @@
 {
-  "generated_at": "2026-11-29 13:40:01",
+  "generated_at": "2026-12-06 13:49:58",
   "channel_summary": {
     "channel_title": "Interesting_Facts_Daily",
-    "total_views": 5820,
-    "subscribers": 4,
-    "video_count": 181
+    "total_views": 6736,
+    "subscribers": 6,
+    "video_count": 189
   },
   "weekly_kpis": {
     "current_7d": {
-      "views": 543,
-      "watch_minutes": 53,
-      "avg_view_duration_sec": 16,
-      "avg_view_percentage": 52.87,
+      "views": 189,
+      "watch_minutes": 15,
+      "avg_view_duration_sec": 11,
+      "avg_view_percentage": 46.88,
+      "subscribers_gained": 0,
+      "likes": 1,
+      "shares": 0
+    },
+    "previous_7d": {
+      "views": 655,
+      "watch_minutes": 58,
+      "avg_view_duration_sec": 15,
+      "avg_view_percentage": 52.45,
       "subscribers_gained": 0,
       "likes": 9,
       "shares": 0
     },
-    "previous_7d": {
-      "views": 1854,
-      "watch_minutes": 169,
-      "avg_view_duration_sec": 15,
-      "avg_view_percentage": 56.78,
-      "subscribers_gained": 0,
-      "likes": 22,
-      "shares": 0
-    },
-    "views_delta_pct": -70.7,
-    "watch_minutes_delta_pct": -68.6
+    "views_delta_pct": -71.1,
+    "watch_minutes_delta_pct": -74.1
   },
   "top_videos_this_week": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts",
-      "views": "224",
+      "views": "225",
       "watch_minutes": "31",
       "avg_view_percentage": "129.33%",
       "likes": "3"
@@ -106,8 +106,8 @@
     "retention_leader": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts (129.33% APV)",
     "critical_dropoff_second": "8s (Top 3s hold: 135.3% vs Weak: 100.8%)",
     "peak_days": "Saturday, Friday, Sunday",
-    "topic_diversity": "49/100 (Banning saturated: ocean, brine, vortex, roar, rescue, mine)",
-    "next_recommended_niche": "Dark Psychology & Mind Perception Glitches",
+    "topic_diversity": "49/100 (Banning saturated: ocean, brine, vortex, roar, brain, glitch)",
+    "next_recommended_niche": "High-Stakes True Survival & Impossible Escapes",
     "trigger_mode": "balanced (Breakout Dispatch: False)"
   }
 }
