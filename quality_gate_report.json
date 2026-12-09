@@ -5,32 +5,32 @@
   "checks": {
     "strong_hook": {
       "passed": false,
-      "detail": "verdict=30/100 (WEAK), weakest=STAKES",
-      "fix": "name what it costs them to keep doing it the current way"
+      "detail": "verdict=30/100 (WEAK), weakest=CURIOSITY",
+      "fix": "cut the half of the sentence that answers itself"
     },
     "steady_pacing": {
       "passed": true,
-      "detail": "14 scenes, max=2.60s",
+      "detail": "17 scenes, max=2.60s",
       "fix": ""
     },
     "mobile_readable": {
       "passed": true,
-      "detail": "title_lint=98/100, thumb_words=2",
+      "detail": "title_lint=98/100, thumb_words=3",
       "fix": ""
     },
     "clean_claims": {
       "passed": true,
-      "detail": "words=54, placeholder=none",
+      "detail": "words=61, placeholder=none",
       "fix": ""
     },
     "word_by_word_captions": {
       "passed": true,
-      "detail": "54 timed word tokens in words.json",
+      "detail": "61 timed word tokens in words.json",
       "fix": ""
     },
     "render_ready": {
       "passed": true,
-      "detail": "final_short.mp4: 37.31 MB",
+      "detail": "final_short.mp4: 53.86 MB",
       "fix": ""
     }
   }
