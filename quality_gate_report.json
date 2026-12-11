@@ -10,7 +10,7 @@
     },
     "steady_pacing": {
       "passed": true,
-      "detail": "17 scenes, max=2.60s",
+      "detail": "16 scenes, max=2.60s",
       "fix": ""
     },
     "mobile_readable": {
@@ -20,17 +20,17 @@
     },
     "clean_claims": {
       "passed": true,
-      "detail": "words=59, placeholder=none",
+      "detail": "words=65, placeholder=none",
       "fix": ""
     },
     "word_by_word_captions": {
       "passed": true,
-      "detail": "59 timed word tokens in words.json",
+      "detail": "65 timed word tokens in words.json",
       "fix": ""
     },
     "render_ready": {
       "passed": true,
-      "detail": "final_short.mp4: 46.92 MB",
+      "detail": "final_short.mp4: 32.9 MB",
       "fix": ""
     }
   }
