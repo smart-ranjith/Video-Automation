@@ -1,56 +1,56 @@
 {
-  "last_analyzed_at": "2026-12-06T13:49:58Z",
-  "next_due_at": "2026-12-13T13:49:58Z",
+  "last_analyzed_at": "2026-12-13T19:22:52Z",
+  "next_due_at": "2026-12-20T19:22:52Z",
   "channel": {
     "channel_title": "Interesting_Facts_Daily",
-    "total_views": 6736,
-    "subscribers": 6,
-    "video_count": 189
+    "total_views": 8193,
+    "subscribers": 7,
+    "video_count": 204
   },
   "weekly_kpis": {
     "current_7d": {
-      "views": 189,
-      "watch_minutes": 15,
-      "avg_view_duration_sec": 11,
-      "avg_view_percentage": 46.88,
-      "subscribers_gained": 0,
-      "likes": 1,
+      "views": 1258,
+      "watch_minutes": 215,
+      "avg_view_duration_sec": 34,
+      "avg_view_percentage": 144.54,
+      "subscribers_gained": 2,
+      "likes": 2,
       "shares": 0
     },
     "previous_7d": {
-      "views": 655,
-      "watch_minutes": 58,
-      "avg_view_duration_sec": 15,
-      "avg_view_percentage": 52.45,
-      "subscribers_gained": 0,
-      "likes": 9,
+      "views": 1084,
+      "watch_minutes": 90,
+      "avg_view_duration_sec": 12,
+      "avg_view_percentage": 54.0,
+      "subscribers_gained": 2,
+      "likes": 17,
       "shares": 0
     },
-    "views_delta_pct": -71.1,
-    "watch_minutes_delta_pct": -74.1
+    "views_delta_pct": 16.1,
+    "watch_minutes_delta_pct": 138.9
   },
   "top_high_seen": [
     {
-      "video_id": "-D18_h2tdwI",
-      "title": "Football\u2011Field Roar From the Deep Ocean #Shorts",
-      "views": 635,
-      "watch_minutes": 43,
-      "avg_view_duration_sec": 9,
-      "avg_view_percentage": 39.07,
-      "duration_sec": 25,
-      "subscribers_gained": 1,
-      "viral_score": 89.92
+      "video_id": "sa_Klhc7u6g",
+      "title": "7 vs 4: Mind Perception Glitch That Traps You #Shorts",
+      "views": 825,
+      "watch_minutes": 68,
+      "avg_view_duration_sec": 10,
+      "avg_view_percentage": 49.89,
+      "duration_sec": 22,
+      "subscribers_gained": 2,
+      "viral_score": 87.1
     },
     {
-      "video_id": "15uszoFe2-U",
-      "title": "Football\u2011Field Hum Found in Mariana Trench #Shorts",
-      "views": 384,
-      "watch_minutes": 31,
-      "avg_view_duration_sec": 13,
-      "avg_view_percentage": 55.28,
-      "duration_sec": 25,
+      "video_id": "7cqAe6ZPMp4",
+      "title": "45 Sec Under Rubble: Helicopter Escape #Shorts",
+      "views": 397,
+      "watch_minutes": 149,
+      "avg_view_duration_sec": 85,
+      "avg_view_percentage": 328.84,
+      "duration_sec": 26,
       "subscribers_gained": 0,
-      "viral_score": 60.26
+      "viral_score": 80.85
     },
     {
       "video_id": "_o_Y3sh0ceQ",
@@ -61,7 +61,7 @@
       "avg_view_percentage": 44.37,
       "duration_sec": 31,
       "subscribers_gained": 0,
-      "viral_score": 44.48
+      "viral_score": 29.5
     },
     {
       "video_id": "Xx_ix6F3rJI",
@@ -72,7 +72,7 @@
       "avg_view_percentage": 37.11,
       "duration_sec": 30,
       "subscribers_gained": 0,
-      "viral_score": 37.61
+      "viral_score": 26.7
     },
     {
       "video_id": "27Am9h0SGK4",
@@ -83,20 +83,31 @@
       "avg_view_percentage": 129.33,
       "duration_sec": 25,
       "subscribers_gained": 0,
-      "viral_score": 70.81
+      "viral_score": 52.56
     }
   ],
   "top_watch_time": [
     {
-      "video_id": "-D18_h2tdwI",
-      "title": "Football\u2011Field Roar From the Deep Ocean #Shorts",
-      "views": 635,
-      "watch_minutes": 43,
-      "avg_view_duration_sec": 9,
-      "avg_view_percentage": 39.07,
-      "duration_sec": 25,
-      "subscribers_gained": 1,
-      "viral_score": 89.92
+      "video_id": "7cqAe6ZPMp4",
+      "title": "45 Sec Under Rubble: Helicopter Escape #Shorts",
+      "views": 397,
+      "watch_minutes": 149,
+      "avg_view_duration_sec": 85,
+      "avg_view_percentage": 328.84,
+      "duration_sec": 26,
+      "subscribers_gained": 0,
+      "viral_score": 80.85
+    },
+    {
+      "video_id": "sa_Klhc7u6g",
+      "title": "7 vs 4: Mind Perception Glitch That Traps You #Shorts",
+      "views": 825,
+      "watch_minutes": 68,
+      "avg_view_duration_sec": 10,
+      "avg_view_percentage": 49.89,
+      "duration_sec": 22,
+      "subscribers_gained": 2,
+      "viral_score": 87.1
     },
     {
       "video_id": "27Am9h0SGK4",
@@ -107,18 +118,7 @@
       "avg_view_percentage": 129.33,
       "duration_sec": 25,
       "subscribers_gained": 0,
-      "viral_score": 70.81
-    },
-    {
-      "video_id": "15uszoFe2-U",
-      "title": "Football\u2011Field Hum Found in Mariana Trench #Shorts",
-      "views": 384,
-      "watch_minutes": 31,
-      "avg_view_duration_sec": 13,
-      "avg_view_percentage": 55.28,
-      "duration_sec": 25,
-      "subscribers_gained": 0,
-      "viral_score": 60.26
+      "viral_score": 52.56
     },
     {
       "video_id": "9Hr2kS5m07g",
@@ -129,7 +129,7 @@
       "avg_view_percentage": 51.11,
       "duration_sec": 31,
       "subscribers_gained": 0,
-      "viral_score": 50.24
+      "viral_score": 33.98
     },
     {
       "video_id": "_o_Y3sh0ceQ",
@@ -140,10 +140,21 @@
       "avg_view_percentage": 44.37,
       "duration_sec": 31,
       "subscribers_gained": 0,
-      "viral_score": 44.48
+      "viral_score": 29.5
     }
   ],
   "top_retention": [
+    {
+      "video_id": "7cqAe6ZPMp4",
+      "title": "45 Sec Under Rubble: Helicopter Escape #Shorts",
+      "views": 397,
+      "watch_minutes": 149,
+      "avg_view_duration_sec": 85,
+      "avg_view_percentage": 328.84,
+      "duration_sec": 26,
+      "subscribers_gained": 0,
+      "viral_score": 80.85
+    },
     {
       "video_id": "27Am9h0SGK4",
       "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts",
@@ -153,40 +164,29 @@
       "avg_view_percentage": 129.33,
       "duration_sec": 25,
       "subscribers_gained": 0,
-      "viral_score": 70.81
-    },
-    {
-      "video_id": "1Np3LqdIuVo",
-      "title": "12 Miners Trapped: Underground Mine Rescue #Shorts",
-      "views": 43,
-      "watch_minutes": 2,
-      "avg_view_duration_sec": 27,
-      "avg_view_percentage": 110.97,
-      "duration_sec": 25,
-      "subscribers_gained": 0,
-      "viral_score": 40.81
-    },
-    {
-      "video_id": "S0SCzfOShb8",
-      "title": "Atacama's 3\u2011Minute Flash & Vanishing Plasma Vortex #Shorts",
-      "views": 29,
-      "watch_minutes": 2,
-      "avg_view_duration_sec": 21,
-      "avg_view_percentage": 92.06,
-      "duration_sec": 23,
-      "subscribers_gained": 0,
-      "viral_score": 39.8
+      "viral_score": 52.56
     },
     {
       "video_id": "Kt6oqI5_0VE",
       "title": "Super\u2011Cold Brine Vortex Frozen the 150\u2011dB Roar #Shorts",
-      "views": 89,
+      "views": 90,
       "watch_minutes": 11,
-      "avg_view_duration_sec": 27,
-      "avg_view_percentage": 90.42,
+      "avg_view_duration_sec": 26,
+      "avg_view_percentage": 86.79,
       "duration_sec": 30,
       "subscribers_gained": 0,
-      "viral_score": 41.93
+      "viral_score": 34.4
+    },
+    {
+      "video_id": "KdLow41NlBM",
+      "title": "Nine Seconds Until Your Mind Fails #Shorts",
+      "views": 139,
+      "watch_minutes": 16,
+      "avg_view_duration_sec": 22,
+      "avg_view_percentage": 81.44,
+      "duration_sec": 28,
+      "subscribers_gained": 0,
+      "viral_score": 33.79
     },
     {
       "video_id": "UMH195q3HfM",
@@ -197,7 +197,7 @@
       "avg_view_percentage": 71.41,
       "duration_sec": 27,
       "subscribers_gained": 0,
-      "viral_score": 39.57
+      "viral_score": 32.23
     }
   ],
   "weakest_performers": [
@@ -210,18 +210,18 @@
       "avg_view_percentage": 31.83,
       "duration_sec": 32,
       "subscribers_gained": 0,
-      "viral_score": 23.85
+      "viral_score": 21.65
     },
     {
-      "video_id": "vTpquEdB1NA",
-      "title": "Forbidden Island Boat Disappearance Explained #Shorts",
-      "views": 23,
-      "watch_minutes": 0,
-      "avg_view_duration_sec": 9,
-      "avg_view_percentage": 36.14,
-      "duration_sec": 25,
+      "video_id": "WUeAKS-jkjs",
+      "title": "72 Foot Concrede Crush: 4 Min Rescue #Shorts",
+      "views": 77,
+      "watch_minutes": 2,
+      "avg_view_duration_sec": 7,
+      "avg_view_percentage": 36.3,
+      "duration_sec": 21,
       "subscribers_gained": 0,
-      "viral_score": 25.3
+      "viral_score": 17.94
     },
     {
       "video_id": "Xx_ix6F3rJI",
@@ -232,18 +232,7 @@
       "avg_view_percentage": 37.11,
       "duration_sec": 30,
       "subscribers_gained": 0,
-      "viral_score": 37.61
-    },
-    {
-      "video_id": "Y7r6FpxXqZA",
-      "title": "Impossible Mine Rescue: 90 Minutes to Survive #Shorts",
-      "views": 23,
-      "watch_minutes": 0,
-      "avg_view_duration_sec": 10,
-      "avg_view_percentage": 37.59,
-      "duration_sec": 27,
-      "subscribers_gained": 0,
-      "viral_score": 25.67
+      "viral_score": 26.7
     },
     {
       "video_id": "VBfibldXc6Q",
@@ -254,14 +243,25 @@
       "avg_view_percentage": 38.06,
       "duration_sec": 22,
       "subscribers_gained": 0,
-      "viral_score": 20.78
+      "viral_score": 19.0
+    },
+    {
+      "video_id": "_o_Y3sh0ceQ",
+      "title": "500\u2011km Abyss Roar Baffles Scientists #Shorts",
+      "views": 242,
+      "watch_minutes": 24,
+      "avg_view_duration_sec": 13,
+      "avg_view_percentage": 44.37,
+      "duration_sec": 31,
+      "subscribers_gained": 0,
+      "viral_score": 29.5
     }
   ],
   "retention_insights": {
-    "winner_3s_hook_hold_pct": 135.3,
-    "weak_3s_hook_hold_pct": 100.8,
+    "winner_3s_hook_hold_pct": 233.5,
+    "weak_3s_hook_hold_pct": 100.5,
     "steepest_drop_sec": 5,
-    "critical_dropoff_sec": 8,
+    "critical_dropoff_sec": 7,
     "recommended_target_sec": 25,
     "recommended_word_range": [
       56,
@@ -269,17 +269,30 @@
     ],
     "top_winner_curves": [
       {
-        "duration_sec": 25,
-        "hook_hold_3s_pct": 103.9,
-        "midpoint_hold_pct": 22.1,
-        "tail_hold_90_pct": 14.7,
-        "loop_replay_spike_pct": 111.8,
-        "half_audience_sec": 7,
+        "duration_sec": 22,
+        "hook_hold_3s_pct": 110.5,
+        "midpoint_hold_pct": 39.4,
+        "tail_hold_90_pct": 15.2,
+        "loop_replay_spike_pct": 113.7,
+        "half_audience_sec": 8,
         "steepest_drop_sec": 5,
-        "steepest_drop_pct": 7.9,
-        "relative_retention_avg": 0.247,
-        "video_id": "-D18_h2tdwI",
-        "title": "Football\u2011Field Roar From the Deep Ocean #Shorts"
+        "steepest_drop_pct": 10.1,
+        "relative_retention_avg": 0.408,
+        "video_id": "sa_Klhc7u6g",
+        "title": "7 vs 4: Mind Perception Glitch That Traps You #Shorts"
+      },
+      {
+        "duration_sec": 26,
+        "hook_hold_3s_pct": 396.0,
+        "midpoint_hold_pct": 318.0,
+        "tail_hold_90_pct": 303.0,
+        "loop_replay_spike_pct": 402.0,
+        "half_audience_sec": null,
+        "steepest_drop_sec": 5,
+        "steepest_drop_pct": 13.0,
+        "relative_retention_avg": 0.548,
+        "video_id": "7cqAe6ZPMp4",
+        "title": "45 Sec Under Rubble: Helicopter Escape #Shorts"
       },
       {
         "duration_sec": 25,
@@ -293,19 +306,6 @@
         "relative_retention_avg": 0.588,
         "video_id": "27Am9h0SGK4",
         "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts"
-      },
-      {
-        "duration_sec": 25,
-        "hook_hold_3s_pct": 108.0,
-        "midpoint_hold_pct": 44.6,
-        "tail_hold_90_pct": 25.9,
-        "loop_replay_spike_pct": 123.2,
-        "half_audience_sec": 11,
-        "steepest_drop_sec": 5,
-        "steepest_drop_pct": 8.0,
-        "relative_retention_avg": 0.366,
-        "video_id": "15uszoFe2-U",
-        "title": "Football\u2011Field Hum Found in Mariana Trench #Shorts"
       }
     ],
     "weak_curves": [
@@ -321,6 +321,19 @@
         "relative_retention_avg": 0.183,
         "video_id": "xC79kMPWaDY",
         "title": "2,300\u2011Meter Brine Vortex Frozen in 3 Minutes #Shorts"
+      },
+      {
+        "duration_sec": 21,
+        "hook_hold_3s_pct": 100.0,
+        "midpoint_hold_pct": 18.2,
+        "tail_hold_90_pct": 9.1,
+        "loop_replay_spike_pct": 100.0,
+        "half_audience_sec": 6,
+        "steepest_drop_sec": 4,
+        "steepest_drop_pct": 18.2,
+        "relative_retention_avg": 0.056,
+        "video_id": "WUeAKS-jkjs",
+        "title": "72 Foot Concrede Crush: 4 Min Rescue #Shorts"
       },
       {
         "duration_sec": 30,
@@ -340,32 +353,32 @@
   "traffic_sources_28d": [
     {
       "source": "SHORTS",
-      "views": 3439,
-      "watch_minutes": 293
+      "views": 4537,
+      "watch_minutes": 503
     },
     {
       "source": "YT_SEARCH",
-      "views": 199,
-      "watch_minutes": 13
-    },
-    {
-      "source": "YT_CHANNEL",
-      "views": 36,
-      "watch_minutes": 8
+      "views": 243,
+      "watch_minutes": 19
     },
     {
       "source": "YT_OTHER_PAGE",
-      "views": 26,
+      "views": 38,
+      "watch_minutes": 3
+    },
+    {
+      "source": "YT_CHANNEL",
+      "views": 20,
+      "watch_minutes": 4
+    },
+    {
+      "source": "EXT_URL",
+      "views": 7,
       "watch_minutes": 1
     },
     {
       "source": "SUBSCRIBER",
       "views": 5,
-      "watch_minutes": 0
-    },
-    {
-      "source": "EXT_URL",
-      "views": 1,
       "watch_minutes": 0
     },
     {
@@ -382,84 +395,81 @@
   "weekday_performance": [
     {
       "day": "Saturday",
-      "avg_views": 219.2,
-      "avg_watch_minutes": 16.6,
-      "avg_retention_pct": 33.4,
-      "score": 335.8
+      "avg_views": 357.6,
+      "avg_watch_minutes": 26.6,
+      "avg_retention_pct": 43.1,
+      "score": 528.7
     },
     {
       "day": "Friday",
-      "avg_views": 206,
-      "avg_watch_minutes": 18.2,
-      "avg_retention_pct": 28.7,
-      "score": 321.8
-    },
-    {
-      "day": "Sunday",
-      "avg_views": 106.7,
-      "avg_watch_minutes": 11.5,
-      "avg_retention_pct": 25.6,
-      "score": 191.1
-    },
-    {
-      "day": "Thursday",
-      "avg_views": 68.5,
-      "avg_watch_minutes": 4.3,
-      "avg_retention_pct": 46.4,
-      "score": 155.4
-    },
-    {
-      "day": "Wednesday",
-      "avg_views": 33.8,
-      "avg_watch_minutes": 2.7,
-      "avg_retention_pct": 44.5,
-      "score": 111.2
+      "avg_views": 247,
+      "avg_watch_minutes": 23,
+      "avg_retention_pct": 44.1,
+      "score": 405.2
     },
     {
       "day": "Tuesday",
-      "avg_views": 31.5,
-      "avg_watch_minutes": 2.7,
-      "avg_retention_pct": 26.0,
-      "score": 81.2
+      "avg_views": 55.5,
+      "avg_watch_minutes": 25.3,
+      "avg_retention_pct": 147.4,
+      "score": 377.9
+    },
+    {
+      "day": "Sunday",
+      "avg_views": 213.5,
+      "avg_watch_minutes": 19.7,
+      "avg_retention_pct": 34.4,
+      "score": 343.8
+    },
+    {
+      "day": "Thursday",
+      "avg_views": 79.5,
+      "avg_watch_minutes": 5.5,
+      "avg_retention_pct": 54.5,
+      "score": 183.2
+    },
+    {
+      "day": "Wednesday",
+      "avg_views": 76.7,
+      "avg_watch_minutes": 4.7,
+      "avg_retention_pct": 49.4,
+      "score": 169.5
     },
     {
       "day": "Monday",
-      "avg_views": 24.2,
-      "avg_watch_minutes": 1.3,
-      "avg_retention_pct": 19.7,
-      "score": 59.1
+      "avg_views": 48.3,
+      "avg_watch_minutes": 2.7,
+      "avg_retention_pct": 29.6,
+      "score": 103.4
     }
   ],
   "topic_diversity": {
-    "diversity_score": 49,
+    "diversity_score": 64,
     "saturated_themes_to_ban": [
-      "ocean",
       "brine",
+      "ocean",
       "vortex",
-      "roar",
-      "brain",
-      "glitch",
+      "escape",
       "mind",
-      "football",
-      "field",
-      "wiped"
+      "wiped",
+      "roar"
     ]
   },
   "active_archetype": {
-    "id": "true_survival",
-    "label": "High-Stakes True Survival & Impossible Escapes",
-    "tavily_query": "unbelievable true survival stories impossible rescues real life escapes",
-    "prompt_directive": "Focus on intense real-life survival against impossible odds, ticking-clock rescues, or brilliant true heists told moment-by-moment with escalating stakes."
+    "id": "dark_psychology",
+    "label": "Dark Psychology & Mind Perception Glitches",
+    "tavily_query": "viral psychology tricks optical illusions human brain memory hacks trending",
+    "prompt_directive": "Focus on mind-bending psychology tricks, subconscious persuasion, or sensory/visual brain glitches where viewers feel compelled to pause or replay to test themselves."
   },
   "trigger_policy": {
     "cadence_mode": "balanced",
     "peak_days": [
       "Saturday",
       "Friday",
-      "Sunday"
+      "Tuesday"
     ],
     "low_days": [
-      "Tuesday",
+      "Wednesday",
       "Monday"
     ],
     "primary_slot_utc": "11:15",
@@ -475,6 +485,6 @@
       ]
     ],
     "breakout_bonus_dispatch": false,
-    "breakout_reason": ""
+    "breakout_reason": "Top performer '45 Sec Under Rubble: Helicopter Escape #Shorts' flagged, but theme tokens ['escape'] are saturated; pivoting to 'Dark Psychology & Mind Perception Glitches' instead."
   }
 }

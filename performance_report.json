@@ -1,40 +1,47 @@
 {
-  "generated_at": "2026-12-06 13:49:58",
+  "generated_at": "2026-12-13 19:22:52",
   "channel_summary": {
     "channel_title": "Interesting_Facts_Daily",
-    "total_views": 6736,
-    "subscribers": 6,
-    "video_count": 189
+    "total_views": 8193,
+    "subscribers": 7,
+    "video_count": 204
   },
   "weekly_kpis": {
     "current_7d": {
-      "views": 189,
-      "watch_minutes": 15,
-      "avg_view_duration_sec": 11,
-      "avg_view_percentage": 46.88,
-      "subscribers_gained": 0,
-      "likes": 1,
+      "views": 1258,
+      "watch_minutes": 215,
+      "avg_view_duration_sec": 34,
+      "avg_view_percentage": 144.54,
+      "subscribers_gained": 2,
+      "likes": 2,
       "shares": 0
     },
     "previous_7d": {
-      "views": 655,
-      "watch_minutes": 58,
-      "avg_view_duration_sec": 15,
-      "avg_view_percentage": 52.45,
-      "subscribers_gained": 0,
-      "likes": 9,
+      "views": 1084,
+      "watch_minutes": 90,
+      "avg_view_duration_sec": 12,
+      "avg_view_percentage": 54.0,
+      "subscribers_gained": 2,
+      "likes": 17,
       "shares": 0
     },
-    "views_delta_pct": -71.1,
-    "watch_minutes_delta_pct": -74.1
+    "views_delta_pct": 16.1,
+    "watch_minutes_delta_pct": 138.9
   },
   "top_videos_this_week": [
     {
-      "title": "Football\u2011Field Roar From the Deep Ocean #Shorts",
-      "views": "635",
-      "watch_minutes": "43",
-      "avg_view_percentage": "39.07%",
-      "likes": "8"
+      "title": "45 Sec Under Rubble: Helicopter Escape #Shorts",
+      "views": "397",
+      "watch_minutes": "149",
+      "avg_view_percentage": "328.84%",
+      "likes": "1"
+    },
+    {
+      "title": "7 vs 4: Mind Perception Glitch That Traps You #Shorts",
+      "views": "825",
+      "watch_minutes": "68",
+      "avg_view_percentage": "49.89%",
+      "likes": "6"
     },
     {
       "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts",
@@ -42,13 +49,6 @@
       "watch_minutes": "31",
       "avg_view_percentage": "129.33%",
       "likes": "3"
-    },
-    {
-      "title": "Football\u2011Field Hum Found in Mariana Trench #Shorts",
-      "views": "384",
-      "watch_minutes": "31",
-      "avg_view_percentage": "55.28%",
-      "likes": "5"
     },
     {
       "title": "Super\u2011Cold Brine Silences 150\u2011Decibel Ocean Roar #Shorts",
@@ -65,6 +65,13 @@
       "likes": "2"
     },
     {
+      "title": "30\u2011Second Dark Psychology Brain Trap #Shorts",
+      "views": "214",
+      "watch_minutes": "17",
+      "avg_view_percentage": "64.3%",
+      "likes": "3"
+    },
+    {
       "title": "Brine Wiped Out 300\u2011Meter Ocean Vortex in 3 Minutes #Shorts",
       "views": "234",
       "watch_minutes": "16",
@@ -79,35 +86,28 @@
       "likes": "2"
     },
     {
+      "title": "Nine Seconds Until Your Mind Fails #Shorts",
+      "views": "139",
+      "watch_minutes": "16",
+      "avg_view_percentage": "81.44%",
+      "likes": "1"
+    },
+    {
       "title": "3\u2011Minute Brine Blast Erased a 300\u2011Meter Ocean Vortex #Shorts",
       "views": "167",
       "watch_minutes": "16",
       "avg_view_percentage": "55.64%",
       "likes": "1"
-    },
-    {
-      "title": "300\u2011Meter Glowing Vortex Ripped the Southern Ocean #Shorts",
-      "views": "109",
-      "watch_minutes": "12",
-      "avg_view_percentage": "71.41%",
-      "likes": "2"
-    },
-    {
-      "title": "Super\u2011Cold Brine Vortex Frozen the 150\u2011dB Roar #Shorts",
-      "views": "89",
-      "watch_minutes": "11",
-      "avg_view_percentage": "90.42%",
-      "likes": "1"
     }
   ],
   "diagnostic_checks": {
-    "high_seen_leader": "Football\u2011Field Roar From the Deep Ocean #Shorts (635 views)",
-    "watch_time_leader": "Football\u2011Field Roar From the Deep Ocean #Shorts (43 min)",
-    "retention_leader": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts (129.33% APV)",
-    "critical_dropoff_second": "8s (Top 3s hold: 135.3% vs Weak: 100.8%)",
-    "peak_days": "Saturday, Friday, Sunday",
-    "topic_diversity": "49/100 (Banning saturated: ocean, brine, vortex, roar, brain, glitch)",
-    "next_recommended_niche": "High-Stakes True Survival & Impossible Escapes",
+    "high_seen_leader": "7 vs 4: Mind Perception Glitch That Traps You #Shorts (825 views)",
+    "watch_time_leader": "45 Sec Under Rubble: Helicopter Escape #Shorts (149 min)",
+    "retention_leader": "45 Sec Under Rubble: Helicopter Escape #Shorts (328.84% APV)",
+    "critical_dropoff_second": "7s (Top 3s hold: 233.5% vs Weak: 100.5%)",
+    "peak_days": "Saturday, Friday, Tuesday",
+    "topic_diversity": "64/100 (Banning saturated: brine, ocean, vortex, escape, mind, wiped)",
+    "next_recommended_niche": "Dark Psychology & Mind Perception Glitches",
     "trigger_mode": "balanced (Breakout Dispatch: False)"
   }
 }

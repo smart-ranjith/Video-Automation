@@ -1,24 +1,24 @@
 📊 [Weekly Dashboard Audit] Querying YouTube Analytics API v2 & Data API v3...
 ✅ Weekly dashboard audit saved to 'channel_strategy.json' and 'performance_report.json'.
 📊 *WEEKLY YOUTUBE DASHBOARD AUDIT*
-• *7-Day Views:* 189 (-71.1% WoW)
-• *Watch Time:* 15 min (-74.1% WoW)
-• *Avg Retention:* 46.88% (11s avg)
-• *Subs Gained (7d):* +0 (`0.0` subs / 1k views)
+• *7-Day Views:* 1,258 (+16.1% WoW)
+• *Watch Time:* 215 min (+138.9% WoW)
+• *Avg Retention:* 144.54% (34s avg)
+• *Subs Gained (7d):* +2 (`1.59` subs / 1k views)
 
 🏆 *28-Day Leaders:*
-• *Most Seen:* Football‑Field Roar From the Deep Ocean #Shorts (635 views)
-• *Best Retention:* Super‑Cold Brine Wiped Out a 3‑Minute Ocean Vortex #Shorts (129.33% APV)
-• *Long-Form Candidate:* Super‑Cold Brine Wiped Out a 3‑Minute Ocean Vortex #Shorts (Ready in `longform_expansion_ideas.json`)
+• *Most Seen:* 7 vs 4: Mind Perception Glitch That Traps You #Shorts (825 views)
+• *Best Retention:* 45 Sec Under Rubble: Helicopter Escape #Shorts (328.84% APV)
+• *Long-Form Candidate:* 45 Sec Under Rubble: Helicopter Escape #Shorts (Ready in `longform_expansion_ideas.json`)
 
 📉 *Retention Curve Updates:*
-• *3s Hook Hold:* Winners `135.3%` vs Weak `100.8%`
-• *Drop-off Guard:* Steepest drop ~`5s` · 50% bail ~`8s`
+• *3s Hook Hold:* Winners `233.5%` vs Weak `100.5%`
+• *Drop-off Guard:* Steepest drop ~`5s` · 50% bail ~`7s`
 • *Sweet-Spot Target:* `25s` (`56-65` words)
 
 🎯 *Topic & Trigger Updates:*
-• *Next Niche Focus:* High-Stakes True Survival & Impossible Escapes
-• *Topic Diversity:* `49/100` (Muted repeats: `ocean, brine, vortex, roar, brain, glitch`)
-• *Peak Days (2x slots):* Saturday, Friday, Sunday
+• *Next Niche Focus:* Dark Psychology & Mind Perception Glitches
+• *Topic Diversity:* `64/100` (Muted repeats: `brine, ocean, vortex, escape, mind, wiped`)
+• *Peak Days (2x slots):* Saturday, Friday, Tuesday
 • *Cadence Mode:* `balanced` | Breakout Bonus: `False`
 📲 Weekly dashboard report sent to Telegram!
