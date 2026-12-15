@@ -1,36 +1,36 @@
 {
-  "passed": 5,
+  "passed": 6,
   "total": 6,
-  "all_passed": false,
+  "all_passed": true,
   "checks": {
     "strong_hook": {
-      "passed": false,
-      "detail": "verdict=41/100 (WEAK), weakest=CURIOSITY",
-      "fix": "cut the half of the sentence that answers itself"
+      "passed": true,
+      "detail": "verdict=56/100 (WORKABLE), weakest=CURIOSITY",
+      "fix": ""
     },
     "steady_pacing": {
       "passed": true,
-      "detail": "13 scenes, max=2.60s",
+      "detail": "16 scenes, max=2.60s",
       "fix": ""
     },
     "mobile_readable": {
       "passed": true,
-      "detail": "title_lint=98/100, thumb_words=2",
+      "detail": "title_lint=98/100, thumb_words=3",
       "fix": ""
     },
     "clean_claims": {
       "passed": true,
-      "detail": "words=57, placeholder=none",
+      "detail": "words=64, placeholder=none",
       "fix": ""
     },
     "word_by_word_captions": {
       "passed": true,
-      "detail": "57 timed word tokens in words.json",
+      "detail": "64 timed word tokens in words.json",
       "fix": ""
     },
     "render_ready": {
       "passed": true,
-      "detail": "final_short.mp4: 28.9 MB",
+      "detail": "final_short.mp4: 32.65 MB",
       "fix": ""
     }
   }
