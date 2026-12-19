@@ -1,1 +1,1 @@
-The clock stops at 3 seconds, forcing a replay to see if it changes
+The script ends with a challenge that forces a replay to verify the count, creating a natural loop back to the start of the explanation.
