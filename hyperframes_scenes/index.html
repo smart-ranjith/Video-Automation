@@ -1,0 +1,477 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"card_type","type":"string","label":"Card Type","default":"counter"},
+    {"id":"theme","type":"string","label":"Visual Theme","default":"neon"},
+    {"id":"label","type":"string","label":"Top Label","default":"DECLASSIFIED ANOMALY"},
+    {"id":"headline","type":"string","label":"Headline / Quote","default":"THE SIGNAL NEVER STOPPED."},
+    {"id":"subtext","type":"string","label":"Supporting Subtext","default":"Recorded beneath 10,900 meters of solid ocean pressure"},
+    {"id":"target","type":"number","label":"Counter Target","default":97},
+    {"id":"suffix","type":"string","label":"Counter Suffix","default":"%"},
+    {"id":"before_text","type":"string","label":"Before / Myth","default":"Assumed Silent Ocean Floor"},
+    {"id":"after_text","type":"string","label":"After / Truth","default":"150-Decibel Sub-Bass Hum"},
+    {"id":"bars_json","type":"string","label":"Bars JSON","default":"[{\"name\":\"Normal Depth\",\"value\":32},{\"name\":\"Trench Surge\",\"value\":96}]"},
+    {"id":"series_badge","type":"string","label":"Series Tag","default":"CINE-MIND FILE"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>CineMind Hybrid Motion Card</title>
+    <script src="./vendor/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #070b14;
+        --bg-glow: rgba(0, 229, 255, 0.16);
+        --card: rgba(15, 23, 42, 0.92);
+        --border: rgba(0, 229, 255, 0.48);
+        --accent: #00e5ff;
+        --accent2: #ffd700;
+        --ink: #f8fafc;
+        --muted: #94a3b8;
+        --track: rgba(255, 255, 255, 0.08);
+        --font-display: "Inter", "Segoe UI", Arial, Helvetica, sans-serif;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--bg);
+        font-family: var(--font-display);
+        color: var(--ink);
+      }
+
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 50% 34%, var(--bg-glow) 0%, transparent 62%),
+          linear-gradient(180deg, #050811 0%, var(--bg) 50%, #04060d 100%);
+      }
+
+      .grid-bg {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 90px 90px;
+      }
+
+      .stage {
+        position: absolute;
+        left: 88px;
+        right: 210px;
+        top: 280px;
+        height: 760px;
+        border-radius: 36px;
+        background: var(--card);
+        border: 2px solid var(--border);
+        box-shadow: 0 32px 90px rgba(0, 0, 0, 0.65);
+        padding: 44px 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        background: rgba(0, 229, 255, 0.12);
+        border: 1.5px solid var(--accent);
+        color: var(--accent);
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--accent2);
+      }
+
+      .series-tag {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+
+      .body-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 28px;
+      }
+
+      .counter-value {
+        font-size: 164px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        color: var(--accent);
+      }
+
+      .progress-wrap {
+        width: 100%;
+        height: 22px;
+        border-radius: 999px;
+        background: var(--track);
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        width: 100%;
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent2), var(--accent));
+        transform-origin: left center;
+      }
+
+      .subtext {
+        font-size: 36px;
+        line-height: 1.35;
+        font-weight: 600;
+        color: var(--ink);
+        max-width: 820px;
+      }
+
+      .quote-wrap {
+        display: flex;
+        align-items: stretch;
+        gap: 32px;
+      }
+
+      .quote-rail {
+        width: 14px;
+        border-radius: 999px;
+        background: linear-gradient(180deg, var(--accent), var(--accent2));
+        transform-origin: top center;
+      }
+
+      .quote-text {
+        font-size: 64px;
+        line-height: 1.18;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .bars-list {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+      }
+
+      .bar-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .bar-meta {
+        display: flex;
+        justify-content: space-between;
+        font-size: 30px;
+        font-weight: 700;
+      }
+
+      .bar-track {
+        width: 100%;
+        height: 36px;
+        border-radius: 14px;
+        background: var(--track);
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: 14px;
+        transform-origin: left center;
+        background: var(--accent);
+      }
+
+      .split-wrap {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+      }
+
+      .split-card {
+        padding: 30px 34px;
+        border-radius: 22px;
+        background: var(--track);
+        border-left: 8px solid var(--muted);
+      }
+
+      .split-card.after {
+        background: rgba(0, 229, 255, 0.11);
+        border-left-color: var(--accent);
+      }
+
+      .split-kicker {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .split-card.after .split-kicker {
+        color: var(--accent2);
+      }
+
+      .split-copy {
+        font-size: 40px;
+        font-weight: 800;
+        line-height: 1.22;
+      }
+
+      .footer-hint {
+        display: flex;
+        justify-content: flex-start;
+        gap: 24px;
+        align-items: center;
+        padding-top: 22px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="2.6"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="grid" class="grid-bg"></div>
+
+      <section id="card" class="stage">
+        <div class="top-bar">
+          <div id="pill" class="pill"><span class="dot"></span><span id="label-el">DECLASSIFIED</span></div>
+          <div id="series-el" class="series-tag">CINE-MIND FILE</div>
+        </div>
+
+        <div id="body-area" class="body-area"></div>
+
+        <div class="footer-hint">
+          <span id="footer-left">VERIFIED TELEMETRY</span>
+          <span id="footer-right">FRAME SYNC</span>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const THEMES = {
+        neon: {
+          bg: "#070b14",
+          bgGlow: "rgba(0, 229, 255, 0.18)",
+          card: "rgba(15, 23, 42, 0.94)",
+          border: "rgba(0, 229, 255, 0.55)",
+          accent: "#00e5ff",
+          accent2: "#ffd700",
+          ink: "#f8fafc",
+          muted: "#94a3b8",
+          track: "rgba(255, 255, 255, 0.09)"
+        },
+        sepia: {
+          bg: "#120d08",
+          bgGlow: "rgba(245, 158, 11, 0.20)",
+          card: "rgba(28, 20, 13, 0.94)",
+          border: "rgba(245, 158, 11, 0.55)",
+          accent: "#fbbf24",
+          accent2: "#fb7185",
+          ink: "#fef3c7",
+          muted: "#d6b88d",
+          track: "rgba(255, 243, 210, 0.09)"
+        },
+        crimson: {
+          bg: "#13070b",
+          bgGlow: "rgba(244, 63, 94, 0.22)",
+          card: "rgba(28, 11, 18, 0.94)",
+          border: "rgba(244, 63, 94, 0.58)",
+          accent: "#fb7185",
+          accent2: "#ffd700",
+          ink: "#fff1f2",
+          muted: "#fda4af",
+          track: "rgba(255, 255, 255, 0.09)"
+        }
+      };
+
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables)
+        ? window.__hyperframes.getVariables()
+        : {};
+
+      const cardType = vars.card_type || "counter";
+      const palette = THEMES[vars.theme] || THEMES.neon;
+      const rootStyle = document.documentElement.style;
+      rootStyle.setProperty("--bg", palette.bg);
+      rootStyle.setProperty("--bg-glow", palette.bgGlow);
+      rootStyle.setProperty("--card", palette.card);
+      rootStyle.setProperty("--border", palette.border);
+      rootStyle.setProperty("--accent", palette.accent);
+      rootStyle.setProperty("--accent2", palette.accent2);
+      rootStyle.setProperty("--ink", palette.ink);
+      rootStyle.setProperty("--muted", palette.muted);
+      rootStyle.setProperty("--track", palette.track);
+
+      document.getElementById("label-el").textContent = (vars.label || "DECLASSIFIED ANOMALY").slice(0, 28);
+      document.getElementById("series-el").textContent = (vars.series_badge || "CINE-MIND").slice(0, 24);
+
+      const body = document.getElementById("body-area");
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        "#card",
+        { opacity: 1, y: 12, scale: 0.97 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "power3.out" },
+        0
+      );
+      tl.fromTo(
+        "#grid",
+        { y: 0, opacity: 0.55 },
+        { y: -45, opacity: 0.9, duration: 2.5, ease: "none" },
+        0
+      );
+
+      if (cardType === "counter") {
+        const target = Number(vars.target ?? 97);
+        const suffix = String(vars.suffix ?? "%");
+        const isFloat = Math.abs(target % 1) > 0.001 && target < 100;
+        body.innerHTML = `
+          <div id="num-el" class="counter-value">0${suffix}</div>
+          <div class="progress-wrap"><div id="prog-el" class="progress-fill"></div></div>
+          <div id="sub-el" class="subtext"></div>
+        `;
+        document.getElementById("sub-el").textContent = String(vars.subtext || vars.headline || "").slice(0, 95);
+        document.getElementById("footer-right").textContent = "METRIC LOCKED";
+
+        const state = { v: 0 };
+        const numEl = document.getElementById("num-el");
+        tl.to(
+          state,
+          {
+            v: target,
+            duration: 1.25,
+            ease: "power2.out",
+            onUpdate: () => {
+              const formatted = isFloat
+                ? state.v.toFixed(1)
+                : Math.round(state.v).toLocaleString("en-US");
+              numEl.textContent = formatted + suffix;
+            }
+          },
+          0.18
+        );
+        tl.fromTo("#prog-el", { scaleX: 0 }, { scaleX: 1, duration: 1.25, ease: "power2.out" }, 0.18);
+        tl.fromTo("#sub-el", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 0.32);
+      } else if (cardType === "bar_chart") {
+        let bars = [];
+        try {
+          bars = JSON.parse(vars.bars_json || "[]");
+        } catch (e) {
+          bars = [];
+        }
+        if (!Array.isArray(bars) || !bars.length) {
+          bars = [{ name: "Baseline", value: 28 }, { name: "Spike", value: 94 }];
+        }
+        const maxVal = Math.max(...bars.map((b) => Number(b.value) || 1), 1);
+        document.getElementById("footer-right").textContent = "DATA COMPARISON";
+        const wrap = document.createElement("div");
+        wrap.className = "bars-list";
+        bars.slice(0, 3).forEach((b, idx) => {
+          const pct = Math.max(8, Math.min(100, Math.round(((Number(b.value) || 0) / maxVal) * 100)));
+          const row = document.createElement("div");
+          row.className = "bar-row";
+          row.innerHTML = `
+            <div class="bar-meta"><span>${String(b.name || "").slice(0, 26)}</span><span>${b.value}</span></div>
+            <div class="bar-track"><div id="bar-${idx}" class="bar-fill" style="width:${pct}%;background:${idx === bars.slice(0, 3).length - 1 ? palette.accent : palette.accent2}"></div></div>
+          `;
+          wrap.appendChild(row);
+        });
+        body.appendChild(wrap);
+        bars.slice(0, 3).forEach((_, idx) => {
+          tl.fromTo(
+            `#bar-${idx}`,
+            { scaleX: 0 },
+            { scaleX: 1, duration: 0.7, ease: "power3.out" },
+            0.25 + idx * 0.22
+          );
+        });
+      } else if (cardType === "before_vs_after") {
+        document.getElementById("footer-right").textContent = "REALITY SHIFT";
+        body.innerHTML = `
+          <div class="split-wrap">
+            <div id="split-before" class="split-card">
+              <div class="split-kicker">ASSUMPTION / BEFORE</div>
+              <div id="before-copy" class="split-copy"></div>
+            </div>
+            <div id="split-after" class="split-card after">
+              <div class="split-kicker">DOCUMENTED REALITY</div>
+              <div id="after-copy" class="split-copy"></div>
+            </div>
+          </div>
+        `;
+        document.getElementById("before-copy").textContent = String(vars.before_text || "").slice(0, 58);
+        document.getElementById("after-copy").textContent = String(vars.after_text || "").slice(0, 58);
+        tl.fromTo("#split-before", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, 0.2);
+        tl.fromTo("#split-after", { opacity: 0, x: 40, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 0.55, ease: "power3.out" }, 0.65);
+      } else {
+        document.getElementById("footer-right").textContent = "KEY FINDING";
+        body.innerHTML = `
+          <div class="quote-wrap">
+            <div id="q-rail" class="quote-rail"></div>
+            <div>
+              <div id="q-text" class="quote-text"></div>
+              <div id="q-sub" class="subtext" style="margin-top:24px;color:var(--muted);font-size:30px;"></div>
+            </div>
+          </div>
+        `;
+        document.getElementById("q-text").textContent = String(vars.headline || "").slice(0, 78);
+        document.getElementById("q-sub").textContent = String(vars.subtext || "").slice(0, 90);
+        tl.fromTo("#q-rail", { scaleY: 0 }, { scaleY: 1, duration: 0.55, ease: "power3.out" }, 0.18);
+        tl.fromTo("#q-text", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.24);
+        tl.fromTo("#q-sub", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 0.55);
+      }
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

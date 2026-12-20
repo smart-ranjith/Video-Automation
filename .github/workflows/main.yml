@@ -64,6 +64,33 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install --prefer-binary -r requirements.txt
+
+      - name: Set Up Node.js (HyperFrames)
+        if: steps.trigger_gate.outputs.should_run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache HyperFrames & Browser
+        if: steps.trigger_gate.outputs.should_run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: |
+            hyperframes_scenes/node_modules
+            ~/.cache/puppeteer
+            ~/.cache/hyperframes
+          key: ${{ runner.os }}-hyperframes-${{ hashFiles('hyperframes_scenes/package.json') }}
+          restore-keys: |
+            ${{ runner.os }}-hyperframes-
+
+      - name: Install HyperFrames Hybrid Scenes
+        if: steps.trigger_gate.outputs.should_run == 'true'
+        run: |
+          npm --prefix hyperframes_scenes install --no-audit --no-fund || true
+          mkdir -p hyperframes_scenes/vendor
+          [ -f hyperframes_scenes/node_modules/gsap/dist/gsap.min.js ] && cp hyperframes_scenes/node_modules/gsap/dist/gsap.min.js hyperframes_scenes/vendor/gsap.min.js || true
+          ./hyperframes_scenes/node_modules/.bin/hyperframes telemetry disable || true
+          ./hyperframes_scenes/node_modules/.bin/hyperframes browser ensure || true
           
       - name: Run Video Generator Engine
         if: steps.trigger_gate.outputs.should_run == 'true'

@@ -2062,17 +2062,30 @@ def assemble_video(dynamic_sfx_map, brief=None, strategy=None, series_badge=None
 
         if media_path.endswith(".mp4"):
             try:
-                vid_clip, handles = _prepare_stock_video_clip(
-                    media_path,
-                    duration=clip_dur,
-                    start_time=current_time,
-                    impact_times=impact_timestamps,
-                    fps=24,
-                    color_palette=brief.color_palette,
-                    usable_start=usable_start,
+                is_hf_card = (
+                    os.path.basename(media_path) == "clip_2.mp4"
+                    and os.path.exists(os.path.join("media", ".hf_clip_2"))
                 )
-                opened_video_handles.extend(handles)
-                clip = vid_clip.set_start(current_time)
+                if is_hf_card:
+                    src_hf = VideoFileClip(media_path).without_audio()
+                    opened_video_handles.append(src_hf)
+                    hf_dur = float(src_hf.duration or 0.0)
+                    if hf_dur >= clip_dur:
+                        clip = src_hf.subclip(0, clip_dur).set_start(current_time)
+                    else:
+                        clip = vfx.loop(src_hf, duration=clip_dur).set_duration(clip_dur).set_start(current_time)
+                else:
+                    vid_clip, handles = _prepare_stock_video_clip(
+                        media_path,
+                        duration=clip_dur,
+                        start_time=current_time,
+                        impact_times=impact_timestamps,
+                        fps=24,
+                        color_palette=brief.color_palette,
+                        usable_start=usable_start,
+                    )
+                    opened_video_handles.extend(handles)
+                    clip = vid_clip.set_start(current_time)
             except Exception as e:
                 print(f"⚠️ Stock clip '{media_path}' decode failed ({e}), falling back.")
                 if fallback_images:
@@ -2116,6 +2129,7 @@ def assemble_video(dynamic_sfx_map, brief=None, strategy=None, series_badge=None
                         fps=24,
                         theme="neon",
                         payload={"quote": card_title},
+                        use_hyperframes=True,
                     ).to_clip().set_start(current_time)
                 except Exception:
                     clip = ColorClip(size=(1080, 1920), color=(10, 14, 22)).set_duration(clip_dur).set_start(current_time)
@@ -2727,6 +2741,22 @@ async def main():
         video_queries=content.get("video_queries", []),
         visual_theme=content.get("visual_theme", ""),
     )
+
+    # Hybrid HyperFrames Motion Card for Scene 2 (auto-falls back if Node/FFmpeg unavailable)
+    hf_sentinel = os.path.join("media", ".hf_clip_2")
+    if os.path.exists(hf_sentinel):
+        try:
+            os.remove(hf_sentinel)
+        except OSError:
+            pass
+    try:
+        from tools.hyperframes_bridge import maybe_render_hybrid_scene
+        hf_out = maybe_render_hybrid_scene(content, brief=brief, out_path="media/clip_2.mp4", duration=2.6, fps=24)
+        if hf_out and os.path.exists(hf_out):
+            with open(hf_sentinel, "w", encoding="utf-8") as _sf:
+                _sf.write("hyperframes")
+    except Exception as _hf_err:
+        print(f"⚠️ HyperFrames hybrid scene skipped: {_hf_err}")
     
     # Corrected High-CTR Thumbnail generation (runs BEFORE video assembly and YouTube upload)
     # Linted via YouTube Packaging Linter: Rule of 3 + 10% Zoom Test + Dual A/B variants

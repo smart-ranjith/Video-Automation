@@ -418,12 +418,15 @@ class MotionGraphicCardGenerator:
         fps: int = 24,
         theme: str = "neon",
         payload: dict | None = None,
+        use_hyperframes: bool = False,
     ):
         self.card_type = card_type
         self.duration = max(0.5, float(duration))
         self.fps = fps
         self.t = self.THEMES.get(theme, self.THEMES["neon"])
+        self.theme_name = theme
         self.payload = payload or {}
+        self.use_hyperframes = use_hyperframes
         self.w, self.h = 1080, 1920
 
     @staticmethod
@@ -527,6 +530,30 @@ class MotionGraphicCardGenerator:
         return np.array(img)
 
     def to_clip(self) -> VideoClip:
+        if self.use_hyperframes:
+            try:
+                import tempfile
+                from moviepy.editor import VideoFileClip
+                from tools.hyperframes_bridge import render_hyperframes_scene
+                vars_payload = {
+                    "card_type": self.card_type,
+                    "theme": {"print": "sepia", "bold": "crimson"}.get(self.theme_name, "neon"),
+                    "label": self.payload.get("label", "KEY FINDING"),
+                    "headline": self.payload.get("quote", self.payload.get("title", "")),
+                    "subtext": self.payload.get("subtext", ""),
+                    "target": self.payload.get("target", 100),
+                    "suffix": self.payload.get("suffix", "%"),
+                    "before_text": self.payload.get("before", ""),
+                    "after_text": self.payload.get("after", ""),
+                    "bars_json": __import__("json").dumps([
+                        {"name": str(b[0]), "value": b[1]} for b in (self.payload.get("bars") or [])
+                    ]),
+                }
+                tmp_mp4 = os.path.join(tempfile.gettempdir(), f"hf_card_{os.getpid()}.mp4")
+                if render_hyperframes_scene(tmp_mp4, duration=self.duration, variables=vars_payload, fps=self.fps):
+                    return VideoFileClip(tmp_mp4).without_audio().set_duration(self.duration)
+            except Exception as e:
+                print(f"⚠️ HyperFrames card fallback to Pillow: {e}")
         return VideoClip(self.render_frame, duration=self.duration)
 
 

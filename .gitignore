@@ -11,3 +11,8 @@ subtitles.srt
 __pycache__/
 *.pyc
 incoming_clips/
+hyperframes_scenes/node_modules/
+hyperframes_scenes/vendor/
+hyperframes_scenes/.hyperframes/
+_hf_build/
+.hyperframes/

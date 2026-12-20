@@ -1,0 +1,10 @@
+{
+  "name": "video-automation-hyperframes-scenes",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hybrid HTML/CSS/GSAP motion-graphic scene renderer for Video_Automation using HeyGen HyperFrames",
+  "dependencies": {
+    "gsap": "^3.13.0",
+    "hyperframes": "^0.10.56"
+  }
+}
