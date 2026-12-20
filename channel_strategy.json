@@ -1,33 +1,33 @@
 {
-  "last_analyzed_at": "2026-12-13T19:22:52Z",
-  "next_due_at": "2026-12-20T19:22:52Z",
+  "last_analyzed_at": "2026-12-20T10:19:02Z",
+  "next_due_at": "2026-12-27T10:19:02Z",
   "channel": {
     "channel_title": "Interesting_Facts_Daily",
-    "total_views": 8193,
+    "total_views": 8243,
     "subscribers": 7,
-    "video_count": 204
+    "video_count": 220
   },
   "weekly_kpis": {
     "current_7d": {
-      "views": 1258,
-      "watch_minutes": 215,
+      "views": 34,
+      "watch_minutes": 3,
+      "avg_view_duration_sec": 16,
+      "avg_view_percentage": 68.04,
+      "subscribers_gained": 0,
+      "likes": 0,
+      "shares": 0
+    },
+    "previous_7d": {
+      "views": 1279,
+      "watch_minutes": 218,
       "avg_view_duration_sec": 34,
-      "avg_view_percentage": 144.54,
+      "avg_view_percentage": 141.57,
       "subscribers_gained": 2,
       "likes": 2,
       "shares": 0
     },
-    "previous_7d": {
-      "views": 1084,
-      "watch_minutes": 90,
-      "avg_view_duration_sec": 12,
-      "avg_view_percentage": 54.0,
-      "subscribers_gained": 2,
-      "likes": 17,
-      "shares": 0
-    },
-    "views_delta_pct": 16.1,
-    "watch_minutes_delta_pct": 138.9
+    "views_delta_pct": -97.3,
+    "watch_minutes_delta_pct": -98.6
   },
   "top_high_seen": [
     {
@@ -44,81 +44,13 @@
     {
       "video_id": "7cqAe6ZPMp4",
       "title": "45 Sec Under Rubble: Helicopter Escape #Shorts",
-      "views": 397,
+      "views": 393,
       "watch_minutes": 149,
       "avg_view_duration_sec": 85,
       "avg_view_percentage": 328.84,
       "duration_sec": 26,
       "subscribers_gained": 0,
-      "viral_score": 80.85
-    },
-    {
-      "video_id": "_o_Y3sh0ceQ",
-      "title": "500\u2011km Abyss Roar Baffles Scientists #Shorts",
-      "views": 242,
-      "watch_minutes": 24,
-      "avg_view_duration_sec": 13,
-      "avg_view_percentage": 44.37,
-      "duration_sec": 31,
-      "subscribers_gained": 0,
-      "viral_score": 29.5
-    },
-    {
-      "video_id": "Xx_ix6F3rJI",
-      "title": "Brine Wiped Out 300\u2011Meter Ocean Vortex in 3 Minutes #Shorts",
-      "views": 234,
-      "watch_minutes": 16,
-      "avg_view_duration_sec": 11,
-      "avg_view_percentage": 37.11,
-      "duration_sec": 30,
-      "subscribers_gained": 0,
-      "viral_score": 26.7
-    },
-    {
-      "video_id": "27Am9h0SGK4",
-      "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts",
-      "views": 225,
-      "watch_minutes": 31,
-      "avg_view_duration_sec": 32,
-      "avg_view_percentage": 129.33,
-      "duration_sec": 25,
-      "subscribers_gained": 0,
-      "viral_score": 52.56
-    }
-  ],
-  "top_watch_time": [
-    {
-      "video_id": "7cqAe6ZPMp4",
-      "title": "45 Sec Under Rubble: Helicopter Escape #Shorts",
-      "views": 397,
-      "watch_minutes": 149,
-      "avg_view_duration_sec": 85,
-      "avg_view_percentage": 328.84,
-      "duration_sec": 26,
-      "subscribers_gained": 0,
-      "viral_score": 80.85
-    },
-    {
-      "video_id": "sa_Klhc7u6g",
-      "title": "7 vs 4: Mind Perception Glitch That Traps You #Shorts",
-      "views": 825,
-      "watch_minutes": 68,
-      "avg_view_duration_sec": 10,
-      "avg_view_percentage": 49.89,
-      "duration_sec": 22,
-      "subscribers_gained": 2,
-      "viral_score": 87.1
-    },
-    {
-      "video_id": "27Am9h0SGK4",
-      "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts",
-      "views": 225,
-      "watch_minutes": 31,
-      "avg_view_duration_sec": 32,
-      "avg_view_percentage": 129.33,
-      "duration_sec": 25,
-      "subscribers_gained": 0,
-      "viral_score": 52.56
+      "viral_score": 80.7
     },
     {
       "video_id": "9Hr2kS5m07g",
@@ -132,39 +64,107 @@
       "viral_score": 33.98
     },
     {
-      "video_id": "_o_Y3sh0ceQ",
-      "title": "500\u2011km Abyss Roar Baffles Scientists #Shorts",
-      "views": 242,
-      "watch_minutes": 24,
+      "video_id": "0AcR4vz4n98",
+      "title": "30\u2011Second Dark Psychology Brain Trap #Shorts",
+      "views": 214,
+      "watch_minutes": 17,
+      "avg_view_duration_sec": 14,
+      "avg_view_percentage": 64.3,
+      "duration_sec": 23,
+      "subscribers_gained": 0,
+      "viral_score": 33.25
+    },
+    {
+      "video_id": "jsG42tPLPI8",
+      "title": "Memory Eraser: Dark Psychology Trick in 30 Sec #Shorts",
+      "views": 203,
+      "watch_minutes": 14,
       "avg_view_duration_sec": 13,
-      "avg_view_percentage": 44.37,
+      "avg_view_percentage": 56.99,
+      "duration_sec": 23,
+      "subscribers_gained": 0,
+      "viral_score": 32.57
+    }
+  ],
+  "top_watch_time": [
+    {
+      "video_id": "7cqAe6ZPMp4",
+      "title": "45 Sec Under Rubble: Helicopter Escape #Shorts",
+      "views": 393,
+      "watch_minutes": 149,
+      "avg_view_duration_sec": 85,
+      "avg_view_percentage": 328.84,
+      "duration_sec": 26,
+      "subscribers_gained": 0,
+      "viral_score": 80.7
+    },
+    {
+      "video_id": "sa_Klhc7u6g",
+      "title": "7 vs 4: Mind Perception Glitch That Traps You #Shorts",
+      "views": 825,
+      "watch_minutes": 68,
+      "avg_view_duration_sec": 10,
+      "avg_view_percentage": 49.89,
+      "duration_sec": 22,
+      "subscribers_gained": 2,
+      "viral_score": 87.1
+    },
+    {
+      "video_id": "9Hr2kS5m07g",
+      "title": "Super\u2011Cold Brine Silences 150\u2011Decibel Ocean Roar #Shorts",
+      "views": 225,
+      "watch_minutes": 27,
+      "avg_view_duration_sec": 15,
+      "avg_view_percentage": 51.11,
       "duration_sec": 31,
       "subscribers_gained": 0,
-      "viral_score": 29.5
+      "viral_score": 33.98
+    },
+    {
+      "video_id": "0AcR4vz4n98",
+      "title": "30\u2011Second Dark Psychology Brain Trap #Shorts",
+      "views": 214,
+      "watch_minutes": 17,
+      "avg_view_duration_sec": 14,
+      "avg_view_percentage": 64.3,
+      "duration_sec": 23,
+      "subscribers_gained": 0,
+      "viral_score": 33.25
+    },
+    {
+      "video_id": "KdLow41NlBM",
+      "title": "Nine Seconds Until Your Mind Fails #Shorts",
+      "views": 139,
+      "watch_minutes": 16,
+      "avg_view_duration_sec": 22,
+      "avg_view_percentage": 81.44,
+      "duration_sec": 28,
+      "subscribers_gained": 0,
+      "viral_score": 33.79
     }
   ],
   "top_retention": [
     {
       "video_id": "7cqAe6ZPMp4",
       "title": "45 Sec Under Rubble: Helicopter Escape #Shorts",
-      "views": 397,
+      "views": 393,
       "watch_minutes": 149,
       "avg_view_duration_sec": 85,
       "avg_view_percentage": 328.84,
       "duration_sec": 26,
       "subscribers_gained": 0,
-      "viral_score": 80.85
+      "viral_score": 80.7
     },
     {
-      "video_id": "27Am9h0SGK4",
-      "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts",
-      "views": 225,
-      "watch_minutes": 31,
-      "avg_view_duration_sec": 32,
-      "avg_view_percentage": 129.33,
+      "video_id": "1Np3LqdIuVo",
+      "title": "12 Miners Trapped: Underground Mine Rescue #Shorts",
+      "views": 43,
+      "watch_minutes": 2,
+      "avg_view_duration_sec": 27,
+      "avg_view_percentage": 110.97,
       "duration_sec": 25,
       "subscribers_gained": 0,
-      "viral_score": 52.56
+      "viral_score": 39.27
     },
     {
       "video_id": "Kt6oqI5_0VE",
@@ -178,6 +178,17 @@
       "viral_score": 34.4
     },
     {
+      "video_id": "o51Iy6m3Hiw",
+      "title": "3,000m Antarctic Pulse: Humming Cavern Vanishes #Shorts",
+      "views": 38,
+      "watch_minutes": 8,
+      "avg_view_duration_sec": 25,
+      "avg_view_percentage": 84.5,
+      "duration_sec": 30,
+      "subscribers_gained": 0,
+      "viral_score": 34.87
+    },
+    {
       "video_id": "KdLow41NlBM",
       "title": "Nine Seconds Until Your Mind Fails #Shorts",
       "views": 139,
@@ -187,20 +198,20 @@
       "duration_sec": 28,
       "subscribers_gained": 0,
       "viral_score": 33.79
-    },
-    {
-      "video_id": "UMH195q3HfM",
-      "title": "300\u2011Meter Glowing Vortex Ripped the Southern Ocean #Shorts",
-      "views": 109,
-      "watch_minutes": 12,
-      "avg_view_duration_sec": 19,
-      "avg_view_percentage": 71.41,
-      "duration_sec": 27,
-      "subscribers_gained": 0,
-      "viral_score": 32.23
     }
   ],
   "weakest_performers": [
+    {
+      "video_id": "mkmU-zv8mF8",
+      "title": "3\u2011Minute Vortex Vanishes at 2,300m Depth #Shorts",
+      "views": 19,
+      "watch_minutes": 1,
+      "avg_view_duration_sec": 7,
+      "avg_view_percentage": 28.09,
+      "duration_sec": 26,
+      "subscribers_gained": 1,
+      "viral_score": 30.56
+    },
     {
       "video_id": "xC79kMPWaDY",
       "title": "2,300\u2011Meter Brine Vortex Frozen in 3 Minutes #Shorts",
@@ -211,6 +222,17 @@
       "duration_sec": 32,
       "subscribers_gained": 0,
       "viral_score": 21.65
+    },
+    {
+      "video_id": "vTpquEdB1NA",
+      "title": "Forbidden Island Boat Disappearance Explained #Shorts",
+      "views": 24,
+      "watch_minutes": 0,
+      "avg_view_duration_sec": 9,
+      "avg_view_percentage": 36.14,
+      "duration_sec": 25,
+      "subscribers_gained": 0,
+      "viral_score": 25.05
     },
     {
       "video_id": "WUeAKS-jkjs",
@@ -224,44 +246,22 @@
       "viral_score": 17.94
     },
     {
-      "video_id": "Xx_ix6F3rJI",
-      "title": "Brine Wiped Out 300\u2011Meter Ocean Vortex in 3 Minutes #Shorts",
-      "views": 234,
-      "watch_minutes": 16,
-      "avg_view_duration_sec": 11,
-      "avg_view_percentage": 37.11,
-      "duration_sec": 30,
+      "video_id": "Y7r6FpxXqZA",
+      "title": "Impossible Mine Rescue: 90 Minutes to Survive #Shorts",
+      "views": 23,
+      "watch_minutes": 0,
+      "avg_view_duration_sec": 10,
+      "avg_view_percentage": 37.59,
+      "duration_sec": 27,
       "subscribers_gained": 0,
-      "viral_score": 26.7
-    },
-    {
-      "video_id": "VBfibldXc6Q",
-      "title": "12\u2011Minute Deadly Quarry Collapse Escape #Shorts",
-      "views": 62,
-      "watch_minutes": 2,
-      "avg_view_duration_sec": 8,
-      "avg_view_percentage": 38.06,
-      "duration_sec": 22,
-      "subscribers_gained": 0,
-      "viral_score": 19.0
-    },
-    {
-      "video_id": "_o_Y3sh0ceQ",
-      "title": "500\u2011km Abyss Roar Baffles Scientists #Shorts",
-      "views": 242,
-      "watch_minutes": 24,
-      "avg_view_duration_sec": 13,
-      "avg_view_percentage": 44.37,
-      "duration_sec": 31,
-      "subscribers_gained": 0,
-      "viral_score": 29.5
+      "viral_score": 25.37
     }
   ],
   "retention_insights": {
-    "winner_3s_hook_hold_pct": 233.5,
-    "weak_3s_hook_hold_pct": 100.5,
+    "winner_3s_hook_hold_pct": 253.2,
+    "weak_3s_hook_hold_pct": 100.0,
     "steepest_drop_sec": 5,
-    "critical_dropoff_sec": 7,
+    "critical_dropoff_sec": 6,
     "recommended_target_sec": 25,
     "recommended_word_range": [
       56,
@@ -293,19 +293,6 @@
         "relative_retention_avg": 0.548,
         "video_id": "7cqAe6ZPMp4",
         "title": "45 Sec Under Rubble: Helicopter Escape #Shorts"
-      },
-      {
-        "duration_sec": 25,
-        "hook_hold_3s_pct": 194.1,
-        "midpoint_hold_pct": 117.7,
-        "tail_hold_90_pct": 100.0,
-        "loop_replay_spike_pct": 200.0,
-        "half_audience_sec": null,
-        "steepest_drop_sec": 5,
-        "steepest_drop_pct": 19.6,
-        "relative_retention_avg": 0.588,
-        "video_id": "27Am9h0SGK4",
-        "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts"
       }
     ],
     "weak_curves": [
@@ -334,51 +321,38 @@
         "relative_retention_avg": 0.056,
         "video_id": "WUeAKS-jkjs",
         "title": "72 Foot Concrede Crush: 4 Min Rescue #Shorts"
-      },
-      {
-        "duration_sec": 30,
-        "hook_hold_3s_pct": 101.5,
-        "midpoint_hold_pct": 22.1,
-        "tail_hold_90_pct": 8.8,
-        "loop_replay_spike_pct": 108.8,
-        "half_audience_sec": 9,
-        "steepest_drop_sec": 6,
-        "steepest_drop_pct": 11.8,
-        "relative_retention_avg": 0.297,
-        "video_id": "Xx_ix6F3rJI",
-        "title": "Brine Wiped Out 300\u2011Meter Ocean Vortex in 3 Minutes #Shorts"
       }
     ]
   },
   "traffic_sources_28d": [
     {
       "source": "SHORTS",
-      "views": 4537,
-      "watch_minutes": 503
+      "views": 2808,
+      "watch_minutes": 345
     },
     {
       "source": "YT_SEARCH",
-      "views": 243,
-      "watch_minutes": 19
+      "views": 193,
+      "watch_minutes": 17
     },
     {
       "source": "YT_OTHER_PAGE",
-      "views": 38,
-      "watch_minutes": 3
+      "views": 29,
+      "watch_minutes": 2
     },
     {
       "source": "YT_CHANNEL",
-      "views": 20,
-      "watch_minutes": 4
+      "views": 9,
+      "watch_minutes": 2
     },
     {
       "source": "EXT_URL",
-      "views": 7,
-      "watch_minutes": 1
+      "views": 8,
+      "watch_minutes": 2
     },
     {
       "source": "SUBSCRIBER",
-      "views": 5,
+      "views": 4,
       "watch_minutes": 0
     },
     {
@@ -395,71 +369,74 @@
   "weekday_performance": [
     {
       "day": "Saturday",
-      "avg_views": 357.6,
+      "avg_views": 358.6,
       "avg_watch_minutes": 26.6,
-      "avg_retention_pct": 43.1,
-      "score": 528.7
+      "avg_retention_pct": 44.0,
+      "score": 531.1
     },
     {
       "day": "Friday",
-      "avg_views": 247,
-      "avg_watch_minutes": 23,
-      "avg_retention_pct": 44.1,
-      "score": 405.2
+      "avg_views": 250.4,
+      "avg_watch_minutes": 23.6,
+      "avg_retention_pct": 64.9,
+      "score": 442.1
     },
     {
       "day": "Tuesday",
-      "avg_views": 55.5,
+      "avg_views": 56.5,
       "avg_watch_minutes": 25.3,
-      "avg_retention_pct": 147.4,
-      "score": 377.9
+      "avg_retention_pct": 155.6,
+      "score": 391.2
     },
     {
       "day": "Sunday",
-      "avg_views": 213.5,
+      "avg_views": 214,
       "avg_watch_minutes": 19.7,
       "avg_retention_pct": 34.4,
-      "score": 343.8
+      "score": 344.3
     },
     {
       "day": "Thursday",
-      "avg_views": 79.5,
+      "avg_views": 80.8,
       "avg_watch_minutes": 5.5,
-      "avg_retention_pct": 54.5,
-      "score": 183.2
+      "avg_retention_pct": 61.5,
+      "score": 195.0
     },
     {
       "day": "Wednesday",
-      "avg_views": 76.7,
+      "avg_views": 76.8,
       "avg_watch_minutes": 4.7,
       "avg_retention_pct": 49.4,
-      "score": 169.5
+      "score": 169.7
     },
     {
       "day": "Monday",
-      "avg_views": 48.3,
-      "avg_watch_minutes": 2.7,
-      "avg_retention_pct": 29.6,
-      "score": 103.4
+      "avg_views": 50.2,
+      "avg_watch_minutes": 2.8,
+      "avg_retention_pct": 43.3,
+      "score": 126.4
     }
   ],
   "topic_diversity": {
-    "diversity_score": 64,
+    "diversity_score": 79,
     "saturated_themes_to_ban": [
-      "brine",
-      "ocean",
-      "vortex",
-      "escape",
+      "brain",
+      "glitch",
+      "sec",
       "mind",
-      "wiped",
-      "roar"
+      "roar",
+      "brine",
+      "psychology",
+      "dark",
+      "tunnel",
+      "rescue"
     ]
   },
   "active_archetype": {
-    "id": "dark_psychology",
-    "label": "Dark Psychology & Mind Perception Glitches",
-    "tavily_query": "viral psychology tricks optical illusions human brain memory hacks trending",
-    "prompt_directive": "Focus on mind-bending psychology tricks, subconscious persuasion, or sensory/visual brain glitches where viewers feel compelled to pause or replay to test themselves."
+    "id": "true_survival",
+    "label": "High-Stakes True Survival & Impossible Escapes",
+    "tavily_query": "unbelievable true survival stories impossible rescues real life escapes",
+    "prompt_directive": "Focus on intense real-life survival against impossible odds, ticking-clock rescues, or brilliant true heists told moment-by-moment with escalating stakes."
   },
   "trigger_policy": {
     "cadence_mode": "balanced",
@@ -485,6 +462,6 @@
       ]
     ],
     "breakout_bonus_dispatch": false,
-    "breakout_reason": "Top performer '45 Sec Under Rubble: Helicopter Escape #Shorts' flagged, but theme tokens ['escape'] are saturated; pivoting to 'Dark Psychology & Mind Perception Glitches' instead."
+    "breakout_reason": ""
   }
 }

@@ -1,37 +1,37 @@
 {
-  "generated_at": "2026-12-13 19:22:52",
+  "generated_at": "2026-12-20 10:19:02",
   "channel_summary": {
     "channel_title": "Interesting_Facts_Daily",
-    "total_views": 8193,
+    "total_views": 8243,
     "subscribers": 7,
-    "video_count": 204
+    "video_count": 220
   },
   "weekly_kpis": {
     "current_7d": {
-      "views": 1258,
-      "watch_minutes": 215,
+      "views": 34,
+      "watch_minutes": 3,
+      "avg_view_duration_sec": 16,
+      "avg_view_percentage": 68.04,
+      "subscribers_gained": 0,
+      "likes": 0,
+      "shares": 0
+    },
+    "previous_7d": {
+      "views": 1279,
+      "watch_minutes": 218,
       "avg_view_duration_sec": 34,
-      "avg_view_percentage": 144.54,
+      "avg_view_percentage": 141.57,
       "subscribers_gained": 2,
       "likes": 2,
       "shares": 0
     },
-    "previous_7d": {
-      "views": 1084,
-      "watch_minutes": 90,
-      "avg_view_duration_sec": 12,
-      "avg_view_percentage": 54.0,
-      "subscribers_gained": 2,
-      "likes": 17,
-      "shares": 0
-    },
-    "views_delta_pct": 16.1,
-    "watch_minutes_delta_pct": 138.9
+    "views_delta_pct": -97.3,
+    "watch_minutes_delta_pct": -98.6
   },
   "top_videos_this_week": [
     {
       "title": "45 Sec Under Rubble: Helicopter Escape #Shorts",
-      "views": "397",
+      "views": "393",
       "watch_minutes": "149",
       "avg_view_percentage": "328.84%",
       "likes": "1"
@@ -44,25 +44,11 @@
       "likes": "6"
     },
     {
-      "title": "Super\u2011Cold Brine Wiped Out a 3\u2011Minute Ocean Vortex #Shorts",
-      "views": "225",
-      "watch_minutes": "31",
-      "avg_view_percentage": "129.33%",
-      "likes": "3"
-    },
-    {
       "title": "Super\u2011Cold Brine Silences 150\u2011Decibel Ocean Roar #Shorts",
       "views": "225",
       "watch_minutes": "27",
       "avg_view_percentage": "51.11%",
       "likes": "5"
-    },
-    {
-      "title": "500\u2011km Abyss Roar Baffles Scientists #Shorts",
-      "views": "242",
-      "watch_minutes": "24",
-      "avg_view_percentage": "44.37%",
-      "likes": "2"
     },
     {
       "title": "30\u2011Second Dark Psychology Brain Trap #Shorts",
@@ -72,20 +58,6 @@
       "likes": "3"
     },
     {
-      "title": "Brine Wiped Out 300\u2011Meter Ocean Vortex in 3 Minutes #Shorts",
-      "views": "234",
-      "watch_minutes": "16",
-      "avg_view_percentage": "37.11%",
-      "likes": "3"
-    },
-    {
-      "title": "2\u2011km Hot Brine River Discovered Under Red Sea #Shorts",
-      "views": "216",
-      "watch_minutes": "16",
-      "avg_view_percentage": "58.06%",
-      "likes": "2"
-    },
-    {
       "title": "Nine Seconds Until Your Mind Fails #Shorts",
       "views": "139",
       "watch_minutes": "16",
@@ -93,21 +65,49 @@
       "likes": "1"
     },
     {
-      "title": "3\u2011Minute Brine Blast Erased a 300\u2011Meter Ocean Vortex #Shorts",
-      "views": "167",
-      "watch_minutes": "16",
-      "avg_view_percentage": "55.64%",
+      "title": "Memory Eraser: Dark Psychology Trick in 30 Sec #Shorts",
+      "views": "203",
+      "watch_minutes": "14",
+      "avg_view_percentage": "56.99%",
+      "likes": "5"
+    },
+    {
+      "title": "Super\u2011Cold Brine Vortex Frozen the 150\u2011dB Roar #Shorts",
+      "views": "90",
+      "watch_minutes": "11",
+      "avg_view_percentage": "86.79%",
       "likes": "1"
+    },
+    {
+      "title": "Subway Tunnel Collapse: 2\u2011Minute Flood Rescue #Shorts",
+      "views": "112",
+      "watch_minutes": "10",
+      "avg_view_percentage": "44.95%",
+      "likes": "0"
+    },
+    {
+      "title": "3,000m Antarctic Pulse: Humming Cavern Vanishes #Shorts",
+      "views": "38",
+      "watch_minutes": "8",
+      "avg_view_percentage": "84.5%",
+      "likes": "0"
+    },
+    {
+      "title": "Train Tunnel Fire Rescue: 45\u2011Second Miracle #Shorts",
+      "views": "98",
+      "watch_minutes": "6",
+      "avg_view_percentage": "67.82%",
+      "likes": "0"
     }
   ],
   "diagnostic_checks": {
     "high_seen_leader": "7 vs 4: Mind Perception Glitch That Traps You #Shorts (825 views)",
     "watch_time_leader": "45 Sec Under Rubble: Helicopter Escape #Shorts (149 min)",
     "retention_leader": "45 Sec Under Rubble: Helicopter Escape #Shorts (328.84% APV)",
-    "critical_dropoff_second": "7s (Top 3s hold: 233.5% vs Weak: 100.5%)",
+    "critical_dropoff_second": "6s (Top 3s hold: 253.2% vs Weak: 100.0%)",
     "peak_days": "Saturday, Friday, Tuesday",
-    "topic_diversity": "64/100 (Banning saturated: brine, ocean, vortex, escape, mind, wiped)",
-    "next_recommended_niche": "Dark Psychology & Mind Perception Glitches",
+    "topic_diversity": "79/100 (Banning saturated: brain, glitch, sec, mind, roar, brine)",
+    "next_recommended_niche": "High-Stakes True Survival & Impossible Escapes",
     "trigger_mode": "balanced (Breakout Dispatch: False)"
   }
 }

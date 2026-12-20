@@ -1,10 +1,10 @@
 📊 [Weekly Dashboard Audit] Querying YouTube Analytics API v2 & Data API v3...
 ✅ Weekly dashboard audit saved to 'channel_strategy.json' and 'performance_report.json'.
 📊 *WEEKLY YOUTUBE DASHBOARD AUDIT*
-• *7-Day Views:* 1,258 (+16.1% WoW)
-• *Watch Time:* 215 min (+138.9% WoW)
-• *Avg Retention:* 144.54% (34s avg)
-• *Subs Gained (7d):* +2 (`1.59` subs / 1k views)
+• *7-Day Views:* 34 (-97.3% WoW)
+• *Watch Time:* 3 min (-98.6% WoW)
+• *Avg Retention:* 68.04% (16s avg)
+• *Subs Gained (7d):* +0 (`0.0` subs / 1k views)
 
 🏆 *28-Day Leaders:*
 • *Most Seen:* 7 vs 4: Mind Perception Glitch That Traps You #Shorts (825 views)
@@ -12,13 +12,13 @@
 • *Long-Form Candidate:* 45 Sec Under Rubble: Helicopter Escape #Shorts (Ready in `longform_expansion_ideas.json`)
 
 📉 *Retention Curve Updates:*
-• *3s Hook Hold:* Winners `233.5%` vs Weak `100.5%`
-• *Drop-off Guard:* Steepest drop ~`5s` · 50% bail ~`7s`
+• *3s Hook Hold:* Winners `253.2%` vs Weak `100.0%`
+• *Drop-off Guard:* Steepest drop ~`5s` · 50% bail ~`6s`
 • *Sweet-Spot Target:* `25s` (`56-65` words)
 
 🎯 *Topic & Trigger Updates:*
-• *Next Niche Focus:* Dark Psychology & Mind Perception Glitches
-• *Topic Diversity:* `64/100` (Muted repeats: `brine, ocean, vortex, escape, mind, wiped`)
+• *Next Niche Focus:* High-Stakes True Survival & Impossible Escapes
+• *Topic Diversity:* `79/100` (Muted repeats: `brain, glitch, sec, mind, roar, brine`)
 • *Peak Days (2x slots):* Saturday, Friday, Tuesday
 • *Cadence Mode:* `balanced` | Breakout Bonus: `False`
 📲 Weekly dashboard report sent to Telegram!
