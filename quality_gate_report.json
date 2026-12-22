@@ -5,8 +5,8 @@
   "checks": {
     "strong_hook": {
       "passed": false,
-      "detail": "verdict=39/100 (WEAK), weakest=CURIOSITY",
-      "fix": "cut the half of the sentence that answers itself"
+      "detail": "verdict=34/100 (WEAK), weakest=STAKES",
+      "fix": "name what it costs them to keep doing it the current way"
     },
     "steady_pacing": {
       "passed": true,
@@ -20,17 +20,17 @@
     },
     "clean_claims": {
       "passed": true,
-      "detail": "words=59, placeholder=none",
+      "detail": "words=64, placeholder=none",
       "fix": ""
     },
     "word_by_word_captions": {
       "passed": true,
-      "detail": "59 timed word tokens in words.json",
+      "detail": "64 timed word tokens in words.json",
       "fix": ""
     },
     "render_ready": {
       "passed": true,
-      "detail": "final_short.mp4: 43.73 MB",
+      "detail": "final_short.mp4: 39.81 MB",
       "fix": ""
     }
   }
