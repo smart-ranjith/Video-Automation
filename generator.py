@@ -1362,7 +1362,7 @@ def _is_valid_video_file(path, min_duration=1.5):
         h = cap.get(cv2.CAP_PROP_FRAME_HEIGHT) or 0.0
         cap.release()
         duration = (frames / fps) if fps > 0 else 0.0
-        return w >= 480 and h >= 480 and duration >= min_duration
+        return min(w, h) >= 360 and max(w, h) >= 480 and duration >= min_duration
     except Exception:
         return False
 
@@ -1504,11 +1504,75 @@ def _download_stock_scene(search_candidates, mp4_path, used_video_ids, prefer_pe
     return False, None, None
 
 
+def _populate_kaggle_hero_clips(image_prompts, visual_theme, pol_api, skip_indices=None):
+    """Render hero 9:16 animated scenes via local kaggle_clips/ or Kaggle GPU LTX-Video."""
+    skip = set(skip_indices or ())
+    try:
+        import kaggle_engine
+    except Exception as ke:
+        print(f"ℹ️ Kaggle engine import skipped: {ke}")
+        return set()
+
+    target_indices = [
+        i for i in kaggle_engine.resolve_kaggle_scene_indices(len(image_prompts))
+        if i not in skip
+    ]
+    if not target_indices:
+        return set()
+
+    ready = set()
+    local_clips = kaggle_engine.ingest_local_kaggle_clips(target_indices, out_dir="media")
+    for idx, path in local_clips.items():
+        if _is_valid_video_file(path):
+            ready.add(idx)
+            print(f"   🎬 Scene {idx}: loaded pre-rendered Kaggle clip ({path})")
+
+    remaining = [i for i in target_indices if i not in ready]
+    if not remaining or not kaggle_engine.is_kaggle_available():
+        return ready
+
+    print(f"🚀 Generating {len(remaining)} hero AI video scene(s) on Kaggle GPU T4 x2 ({remaining})...")
+    specs = []
+    for idx in remaining:
+        kf_path = os.path.join("media", f"kaggle_keyframe_{idx}.jpg")
+        ok_kf, _ = _generate_ai_scene_image(image_prompts[idx], visual_theme, kf_path, pol_api)
+        if ok_kf and os.path.exists(kf_path):
+            specs.append(
+                {
+                    "index": idx,
+                    "prompt": image_prompts[idx],
+                    "visual_theme": visual_theme,
+                    "keyframe_path": kf_path,
+                    "out_path": os.path.join("media", f"clip_{idx}.mp4"),
+                }
+            )
+        else:
+            print(f"   ⚠️ Scene {idx}: keyframe generation failed, skipping Kaggle video for this beat.")
+
+    if not specs:
+        return ready
+
+    try:
+        generated = kaggle_engine.generate_kaggle_scenes(specs)
+        for idx, mp4_out in generated.items():
+            if _is_valid_video_file(mp4_out):
+                ready.add(idx)
+                print(f"   ✅ Scene {idx}: Kaggle LTX-Video 9:16 clip ready ({mp4_out})")
+            else:
+                try:
+                    os.remove(mp4_out)
+                except OSError:
+                    pass
+    except Exception as ke:
+        print(f"⚠️ Kaggle hero generation skipped/failed (falling back to stock/parallax): {ke}")
+    return ready
+
+
 def download_visual_media(image_prompts, video_queries=None, visual_theme="", ai_scene_indices=(3, 6)):
     """Fetch a hybrid of real HD stock videos (.mp4) and custom AI parallax visuals (.jpg)."""
     print("🎬 Sourcing Hybrid Stock Videos + Custom AI Parallax Keyframes...")
     for stale in os.listdir("media"):
-        if stale.startswith("clip_") and stale.endswith((".mp4", ".jpg")):
+        if (stale.startswith("clip_") or stale.startswith("kaggle_keyframe_")) and stale.endswith((".mp4", ".jpg")):
             try:
                 os.remove(os.path.join("media", stale))
             except OSError:
@@ -1521,29 +1585,38 @@ def download_visual_media(image_prompts, video_queries=None, visual_theme="", ai
     image_count = 0
     ai_targets = set(ai_scene_indices or ())
     custom_clip_url = os.environ.get("CUSTOM_CLIP_URL", "").strip()
+    pre_handled_videos = set()
+
+    if image_prompts:
+        scene0_mp4 = "media/clip_0.mp4"
+        if custom_clip_url and custom_clip_url.startswith("http"):
+            print(f"🎬 Ingesting custom Google Flow / Veo clip from: {custom_clip_url[:60]}...")
+            if safe_download(custom_clip_url, scene0_mp4, min_bytes=50000) and _is_valid_video_file(scene0_mp4):
+                print("✅ Successfully ingested custom Google Flow video as scene 0!")
+                pre_handled_videos.add(0)
+        else:
+            try:
+                import flow_engine
+                if flow_engine.is_flow_available():
+                    print("🎬 Google Flow Connector active! Generating Scene 0 using Google Veo AI...")
+                    flow_clip = flow_engine.generate_flow_video(image_prompts[0], duration=5, out_path=scene0_mp4)
+                    if flow_clip and _is_valid_video_file(scene0_mp4):
+                        print("✅ Successfully generated Scene 0 via Google Flow / Veo AI!")
+                        pre_handled_videos.add(0)
+            except Exception as fe:
+                print(f"ℹ️ Google Flow Scene 0 generation skipped/failed: {fe}")
+
+    kaggle_ready = _populate_kaggle_hero_clips(
+        image_prompts, visual_theme, pol_api, skip_indices=pre_handled_videos
+    )
+    pre_handled_videos.update(kaggle_ready)
 
     for index, prompt in enumerate(image_prompts):
         mp4_path = f"media/clip_{index}.mp4"
         jpg_path = f"media/clip_{index}.jpg"
-        if index == 0:
-            if custom_clip_url and custom_clip_url.startswith("http"):
-                print(f"🎬 Ingesting custom Google Flow / Veo clip from: {custom_clip_url[:60]}...")
-                if safe_download(custom_clip_url, mp4_path, min_bytes=50000) and _is_valid_video_file(mp4_path):
-                    print("✅ Successfully ingested custom Google Flow video as scene 0!")
-                    video_count += 1
-                    continue
-            else:
-                try:
-                    import flow_engine
-                    if flow_engine.is_flow_available():
-                        print("🎬 Google Flow Connector active! Generating Scene 0 using Google Veo AI...")
-                        flow_clip = flow_engine.generate_flow_video(prompt, duration=5, out_path=mp4_path)
-                        if flow_clip and _is_valid_video_file(mp4_path):
-                            print("✅ Successfully generated Scene 0 via Google Flow / Veo AI!")
-                            video_count += 1
-                            continue
-                except Exception as fe:
-                    print(f"ℹ️ Google Flow Scene 0 generation skipped/failed: {fe}")
+        if index in pre_handled_videos and os.path.exists(mp4_path):
+            video_count += 1
+            continue
 
         raw_query = (queries[index] if index < len(queries) else "").strip()
         fallback_words = " ".join(prompt.split()[:3])

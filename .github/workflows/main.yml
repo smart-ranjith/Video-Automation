@@ -18,6 +18,10 @@ on:
         description: 'URL to Google Flow / Custom Video Clip (optional)'
         required: false
         default: ''
+      enable_kaggle_video:
+        description: 'Render 2-3 hero 9:16 scenes on Kaggle GPU T4 x2 when Kaggle secrets exist'
+        required: false
+        default: 'true'
 
 permissions:
   contents: write   # needed so the workflow can commit topic_history.json etc back to the repo
@@ -95,7 +99,7 @@ jobs:
           
       - name: Run Video Generator Engine
         if: steps.trigger_gate.outputs.should_run == 'true'
-        timeout-minutes: 45
+        timeout-minutes: 65
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -110,6 +114,11 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           CUSTOM_CLIP_URL: ${{ inputs.custom_clip_url }}
+          ENABLE_KAGGLE_VIDEO: ${{ inputs.enable_kaggle_video || 'true' }}
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_SCENE_INDICES: ${{ vars.KAGGLE_SCENE_INDICES || '0,3' }}
         run: |
           set -o pipefail
           python generator.py 2>&1 | tee generator_run.log
