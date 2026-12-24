@@ -73,7 +73,7 @@ jobs:
         if: steps.trigger_gate.outputs.should_run == 'true'
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
       - name: Cache HyperFrames & Browser
         if: steps.trigger_gate.outputs.should_run == 'true'

@@ -216,19 +216,28 @@ def load_viewer_requests():
     return []
 
 def extract_json_object(raw_text):
-    """Parses JSON from an LLM response even when wrapped in markdown fences or extra prose."""
+    """Parses JSON from an LLM response even when wrapped in markdown fences or invalid backslash escapes."""
+    import re
     text = (raw_text or "").strip()
     if text.startswith("```"):
         lines = text.splitlines()
         if len(lines) >= 3:
             text = "\n".join(lines[1:-1]).strip()
+
+    def _loads_safe(s):
+        try:
+            return json.loads(s)
+        except json.JSONDecodeError:
+            repaired = re.sub(r'\\(?!["\\/bfnrtu])', r'\\\\', s)
+            return json.loads(repaired)
+
     try:
-        return json.loads(text)
+        return _loads_safe(text)
     except json.JSONDecodeError:
         start = text.find("{")
         end = text.rfind("}")
         if start != -1 and end != -1 and end > start:
-            return json.loads(text[start:end + 1])
+            return _loads_safe(text[start:end + 1])
         raise
 
 def optimize_title(title):
@@ -298,9 +307,13 @@ def lint_title_thumbnail_pair(title, thumbnail_text):
         thumb_words = [w for w in thumb_words if w.lower() not in shared and w.lower() not in STOP_WORDS]
 
     if len(thumb_words) < 2:
-        high_tension_options = ["IT WASN'T EMPTY", "NEVER REPORTED", "NOT FROM EARTH",
-                                "ZERO SURVIVORS", "NOT A GLITCH", "4 MINS TOO LATE",
-                                "WHY IT STOPPED", "95% UNMAPPED"]
+        high_tension_options = [
+            "LOOK CLOSER", "STILL BREATHING", "NOT FROM EARTH",
+            "ZERO SURVIVORS", "IT ANSWERED", "WHY IT STOPPED",
+            "95% UNMAPPED", "CHECK THE SKY", "NEVER RECORDED",
+            "DON'T BLINK", "ONE LAST CHANCE", "IT WASN'T EMPTY",
+        ]
+        random.shuffle(high_tension_options)
         for opt in high_tension_options:
             opt_words = set(words(opt))
             if not (opt_words & title_substantive):
@@ -822,6 +835,15 @@ def generate_script_via_groq_fallback(prompt, tags_string, tavily_query=None, sa
                     json=payload,
                     timeout=90,
                 )
+                if r.status_code == 429:
+                    print(f"⏳ Groq ({model_name}) hit 429 TPM limit, cooling down 4s before retry...")
+                    time.sleep(4.0)
+                    r = requests.post(
+                        "https://api.groq.com/openai/v1/chat/completions",
+                        headers={"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
+                        json=payload,
+                        timeout=90,
+                    )
                 if r.status_code != 200:
                     print(f"⚠️ Groq fallback ({model_name}) failed: {r.status_code} - {r.text[:300]}")
                     # If json_validate_failed or other 400 format error, retry without json_object constraint
@@ -854,8 +876,9 @@ def generate_script_via_groq_fallback(prompt, tags_string, tavily_query=None, sa
                 collides, col_reason = _has_topic_collision(data.get("title", ""), saturated_themes, avoid_topics)
                 has_more_tries = (idx == 0 and attempt == 0) or (idx < len(active_models) - 1)
                 if collides and has_more_tries:
-                    print(f"🔄 Rejecting repetitive draft '{data.get('title')}' ({col_reason}); retrying for fresh subject...")
+                    print(f"🔄 Rejecting repetitive draft '{data.get('title')}' ({col_reason}); cooling down 3.5s & retrying...")
                     full_prompt += f"\n\nCRITICAL REJECTION: Do NOT use the topic '{data.get('title')}' ({col_reason}). Invent a 100% DIFFERENT subject."
+                    time.sleep(3.5)
                     continue
 
                 h_score, h_props = score_script_hook(data.get("script", ""))
@@ -995,7 +1018,15 @@ def generate_script(avoid_topics=None, boost_topics=None, dynamic_tags_list=None
             for v in strategy.get("top_watch_time", [])[:4]
         ]
 
-    avoid_block = f"\n    Do NOT repeat or rewrite these already-covered videos: {'; '.join(avoid_topics[-35:])}\n" if avoid_topics else ""
+    avoid_block = f"\n    Do NOT repeat or rewrite these already-covered videos: {'; '.join(avoid_topics[-25:])}\n" if avoid_topics else ""
+    recent_lower = " ".join((avoid_topics or [])[-6:]).lower()
+    cliche_hits = [w for w in ("minute", "minutes", "survive", "escape", "trapped", "collapse", "freighter", "sinking") if w in recent_lower]
+    if len(cliche_hits) >= 2:
+        avoid_block += (
+            f"\n    ANTI-FORMULA BAN: Recent titles overused survival countdown tropes ({', '.join(cliche_hits)}). "
+            "Do NOT write a countdown escape or shipwreck/mine survival story. Use a completely different narrative structure "
+            "(e.g. interactive brain paradox, declassified historical anomaly, medical oddity, or cosmic mystery).\n"
+        )
     saturation_block = ""
     if saturated_themes:
         saturation_block = (
@@ -1504,7 +1535,7 @@ def _download_stock_scene(search_candidates, mp4_path, used_video_ids, prefer_pe
     return False, None, None
 
 
-def _populate_kaggle_hero_clips(image_prompts, visual_theme, pol_api, skip_indices=None):
+def _populate_kaggle_hero_clips(image_prompts, visual_theme, pol_api, skip_indices=None, video_queries=None):
     """Render hero 9:16 animated scenes via local kaggle_clips/ or Kaggle GPU LTX-Video."""
     skip = set(skip_indices or ())
     try:
@@ -1533,9 +1564,21 @@ def _populate_kaggle_hero_clips(image_prompts, visual_theme, pol_api, skip_indic
 
     print(f"🚀 Generating {len(remaining)} hero AI video scene(s) on Kaggle GPU T4 x2 ({remaining})...")
     specs = []
+    q_list = list(video_queries or [])
     for idx in remaining:
         kf_path = os.path.join("media", f"kaggle_keyframe_{idx}.jpg")
         ok_kf, _ = _generate_ai_scene_image(image_prompts[idx], visual_theme, kf_path, pol_api)
+        if not (ok_kf and os.path.exists(kf_path)):
+            # Pexels portrait keyframe fallback so Scene 3 doesn't silently skip Kaggle LTX-Video
+            try:
+                from tools.thumbnail_engine import _fetch_pexels_portrait, _crop_cover_vertical
+                q_cand = [q_list[idx]] if idx < len(q_list) and q_list[idx] else [visual_theme or "dark cinematic mystery"]
+                if _fetch_pexels_portrait(q_cand, kf_path):
+                    _crop_cover_vertical(PIL.Image.open(kf_path).convert("RGB"), 768, 1344).save(kf_path, quality=92)
+                    ok_kf = True
+                    print(f"   📸 Scene {idx}: Pexels portrait keyframe acquired for Kaggle LTX-Video.")
+            except Exception:
+                pass
         if ok_kf and os.path.exists(kf_path):
             specs.append(
                 {
@@ -1607,7 +1650,7 @@ def download_visual_media(image_prompts, video_queries=None, visual_theme="", ai
                 print(f"ℹ️ Google Flow Scene 0 generation skipped/failed: {fe}")
 
     kaggle_ready = _populate_kaggle_hero_clips(
-        image_prompts, visual_theme, pol_api, skip_indices=pre_handled_videos
+        image_prompts, visual_theme, pol_api, skip_indices=pre_handled_videos, video_queries=queries
     )
     pre_handled_videos.update(kaggle_ready)
 
@@ -1847,8 +1890,18 @@ def _group_words_into_phrases(word_items, max_words=3, max_chars=18):
     return phrases
 
 
-def render_phrase_caption(phrase_tokens, active_idx, fontsize=92, max_width=940):
-    """Render a 2-3 word horizontal caption with active-word gold/impact highlighting inside a contrast pill."""
+_PALETTE_ACCENTS = {
+    "amber_emergency": ((255, 196, 0), (225, 65, 25)),
+    "noir_crimson_psych": ((255, 72, 72), (185, 20, 45)),
+    "ancient_earth_sepia": ((255, 208, 96), (170, 95, 20)),
+    "cosmic_obsidian": ((0, 229, 255), (105, 55, 235)),
+    "deep_ocean_teal": ((0, 235, 220), (0, 115, 175)),
+    "high_contrast_cyan_gold": ((255, 215, 0), (0, 130, 190)),
+}
+
+
+def render_phrase_caption(phrase_tokens, active_idx, fontsize=98, max_width=920, color_palette="high_contrast_cyan_gold"):
+    """Borderless 3D heavy-stroked captions with a glowing pill spotlight strictly behind the active word."""
     from PIL import Image, ImageDraw
     tmp = Image.new("RGBA", (10, 10))
     draw_tmp = ImageDraw.Draw(tmp)
@@ -1857,29 +1910,27 @@ def render_phrase_caption(phrase_tokens, active_idx, fontsize=92, max_width=940)
 
     current_size = fontsize
     font = _load_bold_font(current_size)
-    while current_size > 48:
+    while current_size > 52:
         font = _load_bold_font(current_size)
-        bbox = draw_tmp.textbbox((0, 0), joined, font=font, stroke_width=6)
-        if (bbox[2] - bbox[0]) + 64 <= max_width:
+        bbox = draw_tmp.textbbox((0, 0), joined, font=font, stroke_width=8)
+        if (bbox[2] - bbox[0]) + 72 <= max_width:
             break
         current_size -= 6
 
-    space_w = max(14, int(current_size * 0.30))
-    word_boxes = [draw_tmp.textbbox((0, 0), w, font=font, stroke_width=6) for w in words_upper]
+    space_w = max(16, int(current_size * 0.32))
+    word_boxes = [draw_tmp.textbbox((0, 0), w, font=font, stroke_width=8) for w in words_upper]
     word_widths = [b[2] - b[0] for b in word_boxes]
     min_top = min((b[1] for b in word_boxes), default=0)
     max_bottom = max((b[3] for b in word_boxes), default=current_size)
     max_h = max(1, max_bottom - min_top)
     total_text_w = sum(word_widths) + space_w * max(0, len(words_upper) - 1)
 
-    pad_x, pad_y = 32, 20
-    W, H = total_text_w + pad_x * 2, max_h + pad_y * 2 + 12
+    pad_x, pad_y = 36, 24
+    W, H = total_text_w + pad_x * 2, max_h + pad_y * 2 + 14
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(img)
-    try:
-        draw.rounded_rectangle([(0, 0), (W - 1, H - 1)], radius=24, fill=(10, 14, 24, 175))
-    except AttributeError:
-        draw.rectangle([(0, 0), (W - 1, H - 1)], fill=(10, 14, 24, 175))
+
+    _, pill_rgb = _PALETTE_ACCENTS.get(color_palette, ((255, 215, 0), (0, 130, 190)))
 
     x_cursor = pad_x
     shared_oy = pad_y - min_top
@@ -1887,23 +1938,69 @@ def render_phrase_caption(phrase_tokens, active_idx, fontsize=92, max_width=940)
         b = word_boxes[i]
         is_active = (i == active_idx)
         impact = is_high_impact(w_text)
-        if is_active:
-            fill, _ = get_word_color_hierarchy(w_text)
-            if fill == (255, 255, 255):
-                fill = (255, 215, 0)  # Active word pops in Gold
-        elif impact:
-            fill = (0, 240, 220)
-        else:
-            fill = (242, 245, 250)
-
         oy = shared_oy + (0 if is_active else 2)
         ox = x_cursor - b[0]
+
         if is_active:
-            draw.text((ox + 5, oy + 5), w_text, font=font, fill=(0, 0, 0, 200))
-        draw.text((ox, oy), w_text, font=font, fill=fill + (255,), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+            # Glowing spotlight pill strictly around the active word (modern viral Shorts style)
+            px0 = max(4, x_cursor - 16)
+            py0 = max(4, pad_y - 10)
+            px1 = min(W - 4, x_cursor + word_widths[i] + 16)
+            py1 = min(H - 6, pad_y + max_h + 12)
+            try:
+                draw.rounded_rectangle([(px0, py0), (px1, py1)], radius=18, fill=pill_rgb + (235,), outline=(255, 255, 255, 190), width=2)
+            except AttributeError:
+                draw.rectangle([(px0, py0), (px1, py1)], fill=pill_rgb + (235,))
+            fill = (255, 255, 255)
+        elif impact:
+            fill, _ = get_word_color_hierarchy(w_text)
+            if fill == (255, 255, 255):
+                fill = (255, 215, 0)
+        else:
+            fill = (248, 250, 255)
+
+        # Crisp 3D drop shadow + heavy outline (no clunky background box)
+        for d in range(6, 0, -2):
+            draw.text((ox + d, oy + d), w_text, font=font, fill=(0, 0, 0, 225))
+        draw.text((ox, oy), w_text, font=font, fill=fill + (255,), stroke_width=8, stroke_fill=(0, 0, 0, 255))
         x_cursor += word_widths[i] + space_w
 
     return np.array(img)
+
+
+def get_opening_hook_overlay(hook_text, total_duration, color_palette="high_contrast_cyan_gold"):
+    """Animated upper-safe kinetic hook callout badge during opening 0.1s-2.2s."""
+    clean = (hook_text or "").strip().upper()
+    if not clean or total_duration < 2.5:
+        return None
+    from PIL import Image, ImageDraw
+    accent_rgb, pill_rgb = _PALETTE_ACCENTS.get(color_palette, ((255, 215, 0), (215, 32, 39)))
+    font = _load_bold_font(66)
+    tmp = Image.new("RGBA", (10, 10))
+    draw_tmp = ImageDraw.Draw(tmp)
+    bb = draw_tmp.textbbox((0, 0), clean, font=font, stroke_width=6)
+    tw, th = bb[2] - bb[0], bb[3] - bb[1]
+    pad_x, pad_y = 38, 20
+    W, H = min(960, tw + pad_x * 2), th + pad_y * 2
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(img)
+    try:
+        draw.rounded_rectangle([(0, 0), (W - 1, H - 1)], radius=24, fill=(10, 12, 20, 225), outline=accent_rgb + (245,), width=4)
+    except AttributeError:
+        draw.rectangle([(0, 0), (W - 1, H - 1)], fill=(10, 12, 20, 225))
+    ox = (W - tw) // 2 - bb[0]
+    oy = (H - th) // 2 - bb[1]
+    draw.text((ox, oy), clean, font=font, fill=accent_rgb + (255,), stroke_width=6, stroke_fill=(0, 0, 0, 255))
+    arr = np.array(img)
+    dur = min(2.1, total_duration - 0.3)
+    return (
+        ImageClip(arr, transparent=True)
+        .set_position(("center", 240))
+        .set_start(0.1)
+        .set_duration(dur)
+        .resize(lambda t: max(1.0, 1.0 + 0.16 * math.exp(-max(0.0, t) * 14.0)))
+        .crossfadeout(0.25)
+    )
 
 
 def get_series_badge_clips(badge_text, total_duration):
@@ -2015,9 +2112,11 @@ def _prepare_stock_video_clip(video_path, duration, start_time=0.0, impact_times
         abs_t = start_time + t
         progress = t / max(duration, 0.01)
         
-        # CineMind Professional Ken-Burns Push-In (smooth documentary ease curve)
+        # CineMind Professional Ken-Burns Push-In + fast whip-zoom entrance on cuts
         smooth_ease = 0.5 * (1.0 - math.cos(progress * math.pi))
         scale = 1.0 + 0.07 * smooth_ease
+        if t < 0.22:
+            scale += 0.06 * (1.0 - (t / 0.22)) ** 2
         
         h, w = frame.shape[:2]
         drift_x = int(w * 0.010 * math.sin(smooth_ease * math.pi))
@@ -2040,8 +2139,8 @@ def _prepare_stock_video_clip(video_path, duration, start_time=0.0, impact_times
     return cropped.fl(kinetic_grade).set_fps(fps).set_duration(duration), opened_handles
 
 
-def assemble_video(dynamic_sfx_map, brief=None, strategy=None, series_badge=None):
-    print("\n🎬 Assembling cinematic video (CineMind Autonomous Video Editor Engine)...")
+def assemble_video(dynamic_sfx_map, brief=None, strategy=None, series_badge=None, hook_text=None):
+    print("\n🎬 Assembling cinematic video (CineMind Autonomous Video Editor Engine V2)...")
     brief = brief or determine_creative_direction({"visual_theme": "cinematic"})
     if strategy is None:
         try:
@@ -2081,6 +2180,8 @@ def assemble_video(dynamic_sfx_map, brief=None, strategy=None, series_badge=None
     # CineMind Department A: Professional Footage Review & Shot Logging
     footage_log = build_editorial_footage_log(media_files, brief)
     footage_by_path = {e.path: e for e in footage_log}
+    # Enforce CineMind's locked Hero Hook [0] + HyperFrames [2] + optimized B-roll sequence
+    media_files = [e.path for e in footage_log if os.path.exists(e.path)] or media_files
     
     # 1. Parse the data structure to find natural sentence boundaries
     sentence_boundaries = []
@@ -2229,7 +2330,13 @@ def assemble_video(dynamic_sfx_map, brief=None, strategy=None, series_badge=None
                 continue
 
             impact = is_high_impact(tok["clean"])
-            phrase_array = render_phrase_caption(phrase, active_idx=local_i, fontsize=92, max_width=940)
+            phrase_array = render_phrase_caption(
+                phrase,
+                active_idx=local_i,
+                fontsize=96,
+                max_width=920,
+                color_palette=brief.color_palette,
+            )
             temp_img_path = f"media/temp_phrase_{step_idx}.png"
             PIL.Image.fromarray(phrase_array).save(temp_img_path)
 
@@ -2243,11 +2350,16 @@ def assemble_video(dynamic_sfx_map, brief=None, strategy=None, series_badge=None
             text_clips.append(txt_clip)
             step_idx += 1
 
-    retention_bar = ColorClip(size=(1080, 15), color=(255, 255, 0)).set_position(lambda t: (-1080 + int(1080 * (t / voice_audio.duration)), 0)).set_duration(voice_audio.duration)
-    
+    bar_color, _ = _PALETTE_ACCENTS.get(brief.color_palette, ((255, 215, 0), (0, 130, 190)))
+    retention_bar = ColorClip(size=(1080, 14), color=bar_color).set_position(lambda t: (-1080 + int(1080 * (t / voice_audio.duration)), 0)).set_duration(voice_audio.duration)
+
     if os.path.exists("thumbnail.jpg"):
-        thumb_clip = ImageClip("thumbnail.jpg").set_duration(0.1).resize(height=1920).crop(x_center=1080/2, y_center=1920/2, width=1080, height=1920)
+        thumb_clip = ImageClip("thumbnail.jpg").set_duration(0.08).resize(height=1920).crop(x_center=1080/2, y_center=1920/2, width=1080, height=1920)
         text_clips.insert(0, thumb_clip.set_start(0))
+
+    hook_overlay = get_opening_hook_overlay(hook_text, voice_audio.duration, color_palette=brief.color_palette)
+    if hook_overlay is not None:
+        text_clips.append(hook_overlay)
 
     final_audio = CompositeAudioClip(audio_tracks)
     # CineMind Zero-Gap Loop: Smooth micro-crossfade to prevent digital click when player loops
@@ -2770,11 +2882,43 @@ async def main():
         or fetch_retention_dropoff(credentials)
     )
 
+    topic_history = load_topic_history()
+    archetype_id = strategy.get("active_archetype", {}).get("id") or "dark_psychology"
+
+    # Anti-Repetition Archetype Rotation: never publish 3+ consecutive Shorts from the exact same series
+    import re as _re_main
+    last_series_prefixes = [str(h.get("series", "")).split("#")[0].strip().upper() for h in topic_history[-2:]]
+    _, cur_series_cfg = get_series_info(archetype_id)
+    cur_prefix = cur_series_cfg["badge_prefix"].upper()
+    if len(last_series_prefixes) >= 2 and all(p == cur_prefix for p in last_series_prefixes):
+        try:
+            import analytics_engine as _ae
+            arch_list = getattr(_ae, "CONTENT_ARCHETYPES", [])
+            alt_arches = [a for a in arch_list if a.get("id") != archetype_id]
+            if alt_arches:
+                # Deterministic rotation based on recent history so all 4 pillars get showcased
+                picked = alt_arches[len(topic_history) % len(alt_arches)]
+                archetype_id = picked["id"]
+                strategy = dict(strategy or {})
+                strategy["active_archetype"] = picked
+                print(f"🔄 Rotating archetype to avoid clone streak: '{cur_prefix}' -> '{picked['label']}'")
+        except Exception:
+            pass
+
+    _, series_cfg = get_series_info(archetype_id)
+    max_series_num = len(topic_history)
+    for h in topic_history:
+        m = _re_main.search(r"#(\d+)", str(h.get("series", "")))
+        if m:
+            max_series_num = max(max_series_num, int(m.group(1)))
+    series_badge = f"{series_cfg['badge_prefix']} #{max_series_num + 1}"
+    niche_voice = select_niche_voice(archetype_id)
+
     # Fetch tags from your highest reach videos + live high-demand YouTube Suggest queries
     viral_tags = fetch_high_reach_tags(credentials)
     try:
         from tools.keyword_engine import get_niche_high_demand_keywords
-        live_niche_kws = get_niche_high_demand_keywords(archetype_id=strategy.get("active_archetype", {}).get("id"), seed_topics=boost_topics, max_keywords=10)
+        live_niche_kws = get_niche_high_demand_keywords(archetype_id=archetype_id, seed_topics=boost_topics, max_keywords=10)
         if live_niche_kws:
             seen_t = set()
             merged_tags = []
@@ -2788,12 +2932,6 @@ async def main():
     except Exception as _kw_err:
         print(f"⚠️ Live keyword pre-fetch skipped: {_kw_err}")
     viewer_requests = load_viewer_requests()
-    
-    topic_history = load_topic_history()
-    archetype_id = strategy.get("active_archetype", {}).get("id")
-    _, series_cfg = get_series_info(archetype_id)
-    series_badge = f"{series_cfg['badge_prefix']} #{len(topic_history) + 1}"
-    niche_voice = select_niche_voice(archetype_id)
 
     # Pass the tags, weekly dashboard strategy, and viewer demand into the AI generator
     content = generate_script(
@@ -2862,7 +3000,13 @@ async def main():
     save_community_post(content)
     
     # CineMind Departments A, C, D, E: Assemble timeline, grade, active phrase typography & series badge
-    scene_durations = assemble_video(dynamic_sfx_map, brief=brief, strategy=strategy, series_badge=series_badge)
+    scene_durations = assemble_video(
+        dynamic_sfx_map,
+        brief=brief,
+        strategy=strategy,
+        series_badge=series_badge,
+        hook_text=content.get("thumbnail_text", ""),
+    )
 
     # 6-Point Pre-Upload Quality Gate (hook, pacing, mobile readability, clean claims, captions, render)
     try:

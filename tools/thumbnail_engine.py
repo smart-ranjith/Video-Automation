@@ -60,9 +60,17 @@ def wrap_thumbnail_words(text_hook: str) -> list[str]:
 def _pick_kicker_text(title: str, content: dict | None = None) -> str:
     """Choose a short 2-3 word micro-urgency kicker tag to trigger curiosity."""
     t_lower = (title or "").lower()
-    m_num = re.search(r"\b(\d+\s*(?:sec|secs|second|seconds|min|mins|minute|minutes|hour|hours|ft|m|km|%))\b", t_lower)
+    m_num = re.search(r"\b(\d+)\s*(sec|secs|second|seconds|min|mins|minute|minutes|hour|hours|hr|hrs|ft|m|km|%)\b", t_lower)
     if m_num:
-        return f"{m_num.group(1).upper()} WINDOW"
+        num = m_num.group(1)
+        unit = m_num.group(2)
+        unit_map = {
+            "seconds": "SEC", "second": "SEC", "secs": "SEC", "sec": "SEC",
+            "minutes": "MIN", "minute": "MIN", "mins": "MIN", "min": "MIN",
+            "hours": "HR", "hour": "HR", "hrs": "HR", "hr": "HR",
+        }
+        short_u = unit_map.get(unit, unit.upper())
+        return f"{num}-{short_u} WINDOW" if short_u in ("SEC", "MIN", "HR") else f"{num} {short_u} SHOCK"
     badge = ((content or {}).get("_series_badge") or "").strip().upper()
     if badge and len(badge) <= 20:
         return badge

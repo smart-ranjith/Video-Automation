@@ -19,6 +19,8 @@ STOP = {
     "the", "a", "an", "of", "for", "to", "in", "on", "and", "or", "is", "are", "was",
     "were", "with", "your", "you", "my", "this", "that", "it", "how", "what", "why",
     "shorts", "inside", "before", "after", "minute", "minutes", "second", "seconds",
+    "until", "under", "above", "through", "against", "time", "survive", "escape",
+    "cracks", "hours", "hour", "way", "out",
 }
 
 NOISE_TOKENS = {
@@ -26,6 +28,7 @@ NOISE_TOKENS = {
     "music", "bgm", "ringtone", "whatsapp", "status", "minecraft", "gta", "roblox",
     "fortnite", "pubg", "free", "download", "reaction", "hindi", "tamil", "telugu",
     "urdu", "malayalam", "anime", "cartoon", "audiobook", "asmr", "haunted",
+    "haven", "havens", "tolkien", "hobbit", "lord", "rings", "wiki", "lyrics",
 }
 
 NICHE_SEEDS = {

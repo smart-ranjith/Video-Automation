@@ -56,20 +56,30 @@ def determine_creative_direction(content: dict) -> CreativeBrief:
     script = (content.get("script") or "").lower()
     title = (content.get("title") or "").lower()
     theme = (content.get("visual_theme") or "").lower()
+    badge = (content.get("_series_badge") or "").lower()
+    hay = f"{title} {theme} {script}"
 
-    # Classify project aesthetic and emotional atmosphere
-    if any(k in script or k in title or k in theme for k in ("ocean", "trench", "deep sea", "water", "sonar", "subglacial", "lake")):
-        emotion = "claustrophobic_abyssal_dread"
-        color_palette = "deep_ocean_teal"
-        bgm_query = random.choice(["underwater dark drone", "deep ocean suspense", "abyssal atmospheric"])
-    elif any(k in script or k in title or k in theme for k in ("space", "planet", "cosmic", "alien", "orbit", "galaxy", "telescope", "radio signal")):
+    # Match genuine visual aesthetic so unrelated videos stop looking identical
+    if "mind glitch" in badge or any(k in hay for k in ("psychology", "brain", "memory", "illusion", "subconscious", "manipulation", "cognitive", "perception")):
+        emotion = "psychological_tension_noir"
+        color_palette = "noir_crimson_psych"
+        bgm_query = random.choice(["dark tension synth", "psychological thriller pulse", "eerie minimalist bass"])
+    elif "survival" in badge or any(k in hay for k in ("rescue", "collapse", "crash", "trapped", "helicopter", "mine", "cliff", "fire", "storm", "avalanche")):
+        emotion = "high_stakes_survival_urgency"
+        color_palette = "amber_emergency"
+        bgm_query = random.choice(["intense action suspense", "ticking clock thriller", "dramatic emergency pulse"])
+    elif any(k in hay for k in ("space", "planet", "cosmic", "alien", "orbit", "galaxy", "telescope", "radio signal", "star", "black hole")):
         emotion = "cosmic_existential_wonder"
         color_palette = "cosmic_obsidian"
         bgm_query = random.choice(["space sci-fi suspense", "cosmic dark ambient", "interstellar pulse drone"])
-    elif any(k in script or k in title or k in theme for k in ("ruins", "ancient", "pyramid", "artifact", "buried", "cave", "antarctica", "ice")):
+    elif "vault" in badge or any(k in hay for k in ("ruins", "ancient", "pyramid", "artifact", "buried", "vault", "classified", "forbidden", "secret")):
         emotion = "eerie_archaeological_mystery"
         color_palette = "ancient_earth_sepia"
         bgm_query = random.choice(["ancient mystery ambient", "eerie historical tension", "dark cinematic pulse"])
+    elif any(k in title or k in theme for k in ("ocean", "trench", "deep sea", "mariana", "sonar", "submarine", "abyss")):
+        emotion = "claustrophobic_abyssal_dread"
+        color_palette = "deep_ocean_teal"
+        bgm_query = random.choice(["underwater dark drone", "deep ocean suspense", "abyssal atmospheric"])
     else:
         emotion = "anomalous_scientific_shock"
         color_palette = "high_contrast_cyan_gold"
@@ -252,11 +262,41 @@ def optimize_editorial_sequence(candidates: List[FootageLogEntry], brief: Creati
 
 
 def build_editorial_footage_log(media_files: List[str], brief: CreativeBrief) -> List[FootageLogEntry]:
-    """Review all available footage and construct an organized editorial log with global sequence optimization."""
+    """Review all available footage and lock hero AI/HyperFrames beats into exact timeline positions."""
     raw_entries = [review_footage_item(path, target_dur=3.2) for path in media_files]
-    log_entries = optimize_editorial_sequence(raw_entries, brief)
 
-    print(f"📋 CineMind Footage Review: Evaluated {len(log_entries)} assets (Global Sequence Optimized).")
+    # Lock key hero assets so motion optimization never buries Scene 0 AI hook or Scene 2 HyperFrames card
+    pinned = {}
+    free_entries = []
+    for entry in raw_entries:
+        bname = os.path.basename(entry.path)
+        if bname == "clip_0.mp4":
+            entry.assigned_scale = "HERO_HOOK_OPEN"
+            entry.usable_start = 0.0
+            pinned[0] = entry
+        elif bname == "clip_2.mp4" and os.path.exists(os.path.join("media", ".hf_clip_2")):
+            entry.assigned_scale = "HYPERFRAMES_DATA_BEAT"
+            entry.usable_start = 0.0
+            pinned[2] = entry
+        else:
+            free_entries.append(entry)
+
+    optimized_free = optimize_editorial_sequence(free_entries, brief)
+    total_len = len(raw_entries)
+    log_entries = []
+    free_iter = iter(optimized_free)
+    for pos in range(total_len):
+        if pos in pinned:
+            log_entries.append(pinned[pos])
+        else:
+            nxt = next(free_iter, None)
+            if nxt is not None:
+                log_entries.append(nxt)
+    # Append any leftovers beyond total_len safely
+    for rem in free_iter:
+        log_entries.append(rem)
+
+    print(f"📋 CineMind Footage Review: Evaluated {len(log_entries)} assets (Hero Beats Locked + Sequence Optimized).")
     for idx, e in enumerate(log_entries):
         print(f"   [{idx}] {os.path.basename(e.path)} | type={e.media_type} | scale={e.assigned_scale} | Q={e.quality_score} | motion={e.motion_energy}")
     return log_entries
@@ -304,6 +344,16 @@ def apply_cinematic_color_grade(frame: np.ndarray, color_palette: str) -> np.nda
         b = np.clip(b * 1.10 + 6.0, 0, 255)
         g = np.clip(g * 1.04 + 3.0, 0, 255)
         r = np.clip(r * 0.94 - 4.0, 0, 255)
+    elif color_palette == "amber_emergency":
+        # Crisp warm amber/steel rescue cinema grade
+        r = np.clip(r * 1.09 + 6.0, 0, 255)
+        g = np.clip(g * 1.03 + 2.0, 0, 255)
+        b = np.clip(b * 0.91 - 4.0, 0, 255)
+    elif color_palette == "noir_crimson_psych":
+        # High-contrast moody noir + deep crimson warmth
+        r = np.clip(r * 1.08 + 5.0, 0, 255)
+        g = np.clip(g * 0.93 - 4.0, 0, 255)
+        b = np.clip(b * 0.99 - 1.0, 0, 255)
     elif color_palette == "cosmic_obsidian":
         # Obsidian blacks + slight magenta-blue cosmic edge
         r = np.clip(r * 1.05 + 2.0, 0, 255)
