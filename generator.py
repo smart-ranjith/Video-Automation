@@ -489,33 +489,45 @@ def build_description_hashtags(hashtags_list, max_hashtags=4):
                 break
     return " ".join(result)
 
-def build_youtube_seo_tags(seo_tags, hashtags_list=None, channel_tags=None, max_tags=8):
+def build_youtube_seo_tags(seo_tags, hashtags_list=None, channel_tags=None, high_demand_keywords=None, max_tags=12):
     """
-    Builds 5-8 hyper-relevant keyword terms (NO spammy tag walls):
-    Focuses on: primary topic, 2-3 specific long-tail queries, and 1-2 common misspellings/acronyms.
-    YouTube's recommendation AI relies primarily on audio transcript, title, and viewer history;
-    excessive tags trigger spam filters.
+    Builds up to 12 clean, high-demand keyword terms (<= 420 chars total, NO spam walls):
+    1. Primary LLM topic queries (`seo_tags`)
+    2. Live YouTube Suggest high-demand queries (`high_demand_keywords`)
+    3. Top performing `channel_tags` for Suggested Video clustering
     """
     import re
     candidates = []
-    # Primary topic tags from AI generator
-    for raw in (seo_tags or []):
-        phrase = re.sub(r"[#<>]", "", str(raw)).strip()
-        phrase = re.sub(r"\s+", " ", phrase)
-        if 2 <= len(phrase) <= 50:
-            candidates.append(phrase)
+    # Interleave: 3 core topic tags -> live YouTube Suggest demand -> remaining topic -> top channel tags
+    for raw in (seo_tags or [])[:4]:
+        candidates.append(raw)
+    for raw in (high_demand_keywords or [])[:5]:
+        candidates.append(raw)
+    for raw in (seo_tags or [])[4:]:
+        candidates.append(raw)
+    for raw in (channel_tags or [])[:6]:
+        if not str(raw).strip().startswith("#"):
+            candidates.append(raw)
 
     # Core niche fallbacks
-    candidates.extend(["shorts", "unsolved mystery", "science discovery"])
+    candidates.extend(["shorts", "unsolved mystery", "true survival story", "science discovery"])
 
     packed = []
     seen = set()
-    for tag in candidates:
-        key = tag.lower()
+    total_chars = 0
+    for raw in candidates:
+        phrase = re.sub(r"[#<>]", "", str(raw)).strip()
+        phrase = re.sub(r"\s+", " ", phrase)
+        if not (2 <= len(phrase) <= 50):
+            continue
+        key = phrase.lower()
         if key in seen:
             continue
+        if total_chars + len(phrase) + 2 > 420:
+            continue
         seen.add(key)
-        packed.append(tag)
+        packed.append(phrase)
+        total_chars += len(phrase) + 2
         if len(packed) >= max_tags:
             break
     return packed
@@ -550,7 +562,12 @@ def build_seo_description(data, hashtags_str, affiliate_block="", playlist_title
     
     if affiliate_block:
         parts.append(affiliate_block.strip())
-    
+
+    # High-demand YouTube Suggest topic line (clean semantic clustering for Suggested feed)
+    demand_kws = [k.strip() for k in (data.get("_high_demand_keywords") or []) if k.strip()][:3]
+    if demand_kws:
+        parts.append(f"🔎 Related Topics: {' · '.join(demand_kws)}")
+
     # Clean 3-4 hashtags (Never a wall of #fyp #viral spam)
     if hashtags_str:
         parts.append(hashtags_str.strip())
@@ -2299,6 +2316,7 @@ def upload_to_youtube(video_file, data, credentials):
         seo_tags=data.get("seo_tags", []),
         hashtags_list=data.get("tags", []),
         channel_tags=data.get("_channel_tags", []),
+        high_demand_keywords=data.get("_high_demand_keywords", []),
     )
     keyword = urllib.parse.quote(data.get("affiliate_keyword", "mystery books"))
 
@@ -2679,8 +2697,23 @@ async def main():
         or fetch_retention_dropoff(credentials)
     )
 
-    # Fetch tags from your highest reach videos and queued viewer requests
+    # Fetch tags from your highest reach videos + live high-demand YouTube Suggest queries
     viral_tags = fetch_high_reach_tags(credentials)
+    try:
+        from tools.keyword_engine import get_niche_high_demand_keywords
+        live_niche_kws = get_niche_high_demand_keywords(archetype_id=strategy.get("active_archetype", {}).get("id"), seed_topics=boost_topics, max_keywords=10)
+        if live_niche_kws:
+            seen_t = set()
+            merged_tags = []
+            for t in (live_niche_kws + viral_tags):
+                k = str(t).lower().strip()
+                if k and k not in seen_t:
+                    seen_t.add(k)
+                    merged_tags.append(t)
+            viral_tags = merged_tags[:32]
+            print(f"🔎 Live YouTube Suggest merged {len(live_niche_kws)} high-demand niche keywords into prompt!")
+    except Exception as _kw_err:
+        print(f"⚠️ Live keyword pre-fetch skipped: {_kw_err}")
     viewer_requests = load_viewer_requests()
     
     topic_history = load_topic_history()
@@ -2732,7 +2765,14 @@ async def main():
     linted_title, linted_thumb = lint_title_thumbnail_pair(content.get("title", ""), content.get("thumbnail_text", ""))
     content["title"] = linted_title
     content["thumbnail_text"] = linted_thumb
-    
+
+    # Enrich content with live YouTube Suggest high-demand keywords for Suggested/Search feeds
+    try:
+        from tools.keyword_engine import enrich_content_keywords
+        enrich_content_keywords(content, archetype_id=archetype_id, channel_tags=viral_tags)
+    except Exception as _kw_post_err:
+        print(f"⚠️ Live keyword enrichment skipped: {_kw_post_err}")
+
     # 3-Spot Free SEO Verification (Title, Description, and First 15s Audio)
     verify_and_enforce_3_spot_seo(content)
     
