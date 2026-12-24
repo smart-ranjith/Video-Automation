@@ -86,6 +86,7 @@ jobs:
       - name: Install HyperFrames Hybrid Scenes
         if: steps.trigger_gate.outputs.should_run == 'true'
         run: |
+          command -v ffprobe >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg) || true
           npm --prefix hyperframes_scenes install --no-audit --no-fund || true
           mkdir -p hyperframes_scenes/vendor
           [ -f hyperframes_scenes/node_modules/gsap/dist/gsap.min.js ] && cp hyperframes_scenes/node_modules/gsap/dist/gsap.min.js hyperframes_scenes/vendor/gsap.min.js || true

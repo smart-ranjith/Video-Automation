@@ -273,7 +273,7 @@ def lint_title_thumbnail_pair(title, thumbnail_text):
     """
     import re
     cleaned_title = optimize_title(title)
-    raw_thumb = re.sub(r"[^A-Za-z0-9\s$%-]", "", (thumbnail_text or "").upper()).strip()
+    raw_thumb = re.sub(r"[^A-Za-z0-9'\s$%!-]", "", (thumbnail_text or "").upper()).strip()
     thumb_words = [w for w in raw_thumb.split() if w.lower() not in VAGUE_WORDS]
 
     # --- Run the upgraded titlelint scoring & log issues ---
@@ -1051,6 +1051,7 @@ def generate_script(avoid_topics=None, boost_topics=None, dynamic_tags_list=None
         {{"type": "Shock Fact", "title": "... #Shorts"}}
       ]
     - "thumbnail_text": Exactly 2 to 3 ultra-short UPPERCASE words ONLY (under 12-15 characters total) following the "Rule of 3" (e.g., "HE WAS ALIVE", "NO WAY OUT", "BRAIN GLITCH", "STILL MISSING", "DON'T LOOK"). CRITICAL RULE: The thumbnail and title are an inseparable pair; NEVER repeat words from the title on the thumbnail! The thumbnail shows the emotion/result; the title explains the premise.
+    - "thumbnail_prompt": One vivid vertical-poster prompt for the thumbnail image: specify ONE huge, ultra-detailed close-up subject or expressive face filling the middle and lower two-thirds (never tiny distant silhouettes or abstract shapes), dramatic rim lighting, high emotion/curiosity, and clean dark sky/space in the top 30% for headline text. No text, no watermark.
     - "description": 2 tight, keyword-rich sentences (120-160 chars) written for YouTube Search & Suggested discovery. Open with primary search keywords within the first 100 characters + an open curiosity loop that makes viewers watch instead of spoiling the twist.
     - "tags": 3 to 4 focused #Hashtags relevant to the video (always include #Shorts, e.g. ["#Shorts", "#Mystery", "#TrueStory"]).
     - "seo_tags": 10 to 15 high-demand YouTube Search keyword phrases (2-4 words each, NO # symbol, mixing specific topic queries + broad niche demand like "unsolved mysteries", "dark psychology tricks", "survival stories"). Incorporate relevant winning terms from: {tags_string}.
@@ -1085,6 +1086,7 @@ def generate_script(avoid_topics=None, boost_topics=None, dynamic_tags_list=None
         {{"type": "Shock Fact", "title": "..."}}
       ],
       "thumbnail_text": "...",
+      "thumbnail_prompt": "...",
       "tags": ["#Shorts", "#Tag2", "#Tag3"],
       "seo_tags": ["keyword phrase 1", "keyword phrase 2", "..."],
       "description": "...",
@@ -1630,73 +1632,40 @@ def _render_thumbnail_banner(lines, max_width=920, accent_color=(255, 215, 0)):
     return img
 
 def generate_ai_thumbnail(title, text_hook="", visual_theme="", out_path="thumbnail.jpg", content=None):
-    print("🖼️ Painting Custom High-CTR AI Thumbnail (Rule of 3 + 10% Zoom Test)...")
+    print("🖼️ Painting High-CTR Thumbnail (Stop-Scroll Scrim + Borderless 3D Text + Auto-Fallback)...")
     try:
-        prompt = (
-            f"Ultra-dramatic high-contrast focal close-up for {title}, {visual_theme}, "
-            "cinematic rim lighting, glowing mysterious subject centered in lower two-thirds, "
-            "clean dark negative space at top third, hyper-detailed, 8k, no text, no words, no watermark"
+        from tools.thumbnail_engine import render_high_ctr_thumbnails
+        render_high_ctr_thumbnails(
+            title=title,
+            text_hook=text_hook,
+            visual_theme=visual_theme,
+            out_path=out_path,
+            content=content,
+            safe_download_fn=safe_download,
         )
-        got_base = False
+    except Exception as e:
+        print(f"⚠️ High-CTR thumbnail engine fallback to built-in renderer: {e}")
         try:
-            import flow_engine
-            if flow_engine.is_flow_available():
-                print("   🖼️ Generating High-CTR Thumbnail Base with Google Flow (Nano Banana)...")
-                flow_thumb = flow_engine.generate_flow_image(prompt, out_path=out_path)
-                if flow_thumb and os.path.exists(out_path) and os.path.getsize(out_path) > 10000:
-                    got_base = True
-        except Exception as fe:
-            pass
-
-        if not got_base:
+            prompt = (
+                f"Dramatic close-up focal scene for {title}, {visual_theme}, "
+                "cinematic rim lighting, single glowing subject centered in lower two-thirds, "
+                "dark clean space at top third, hyper-detailed, 8k, no text, no watermark"
+            )
             pol_api = base64.b64decode("aHR0cHM6Ly9pbWFnZS5wb2xsaW5hdGlvbnMuYWkvcHJvbXB0Lw==").decode("utf-8")
             url = f"{pol_api}{urllib.parse.quote(prompt)}?width=1080&height=1920&nologo=true&seed={random.randint(1, 999999)}"
             safe_download(url, out_path, min_bytes=20000)
-        
-        if os.path.exists(out_path) and os.path.getsize(out_path) > 10000:
-            lines = _wrap_thumbnail_words(text_hook)
-            if lines:
-                base_img = PIL.Image.open(out_path).convert("RGBA")
-                # Variant A: High-contrast Vibrant Gold/Yellow (255, 215, 0)
-                txt_img_a = _render_thumbnail_banner(lines, max_width=base_img.width - 140, accent_color=(255, 215, 0))
-                pos_x_a = max(0, (base_img.width - txt_img_a.width) // 2)
-                pos_y_a = max(80, (base_img.height // 4) - (txt_img_a.height // 2))
-                
-                thumb_a = base_img.copy()
-                thumb_a.paste(txt_img_a, (pos_x_a, pos_y_a), txt_img_a)
-                thumb_a.convert("RGB").save(out_path, quality=95)
-                
-                # Variant B: High-contrast Electric Cyan (0, 229, 255) for YouTube Studio A/B Test & Compare
-                out_path_b = out_path.replace(".jpg", "_b.jpg")
-                txt_img_b = _render_thumbnail_banner(lines, max_width=base_img.width - 140, accent_color=(0, 229, 255))
-                pos_x_b = max(0, (base_img.width - txt_img_b.width) // 2)
-                pos_y_b = max(80, (base_img.height // 4) - (txt_img_b.height // 2))
-                
-                thumb_b = base_img.copy()
-                thumb_b.paste(txt_img_b, (pos_x_b, pos_y_b), txt_img_b)
-                thumb_b.convert("RGB").save(out_path_b, quality=95)
-                
-                print(f"✅ High-CTR thumbnail variants (A: {out_path}, B: {out_path_b}) rendered cleanly!")
-                
-                # Export A/B Testing packaging report for YouTube Studio Test & Compare
-                ab_report = {
-                    "primary_title": title,
-                    "title_variants": (content.get("title_variants") or []) if content else [],
-                    "thumbnails": {
-                        "variant_a_gold": out_path,
-                        "variant_b_cyan": out_path_b
-                    },
-                    "packaging_rules": {
-                        "rule_of_3": "PASSED (Subject + Negative Space + 2-3 Words)",
-                        "mobile_1_second_readability": "PASSED (< 15 characters, no overlap with title)",
-                        "ten_percent_zoom_test": "PASSED (136px bold font, 10px black stroke, translucent pill)",
-                        "youtube_studio_instructions": "Upload thumbnail.jpg and thumbnail_b.jpg in YouTube Studio -> Video Details -> Thumbnail -> Test & Compare."
-                    }
-                }
-                with open("packaging_ab_test.json", "w", encoding="utf-8") as f:
-                    json.dump(ab_report, f, indent=2)
-    except Exception as e: 
-        print(f"⚠️ Thumbnail generation failed: {e}")
+            if os.path.exists(out_path) and os.path.getsize(out_path) > 10000:
+                lines = _wrap_thumbnail_words(text_hook)
+                if lines:
+                    base_img = PIL.Image.open(out_path).convert("RGBA")
+                    txt_img_a = _render_thumbnail_banner(lines, max_width=base_img.width - 140, accent_color=(255, 215, 0))
+                    pos_x_a = max(0, (base_img.width - txt_img_a.width) // 2)
+                    pos_y_a = max(80, (base_img.height // 4) - (txt_img_a.height // 2))
+                    thumb_a = base_img.copy()
+                    thumb_a.paste(txt_img_a, (pos_x_a, pos_y_a), txt_img_a)
+                    thumb_a.convert("RGB").save(out_path, quality=95)
+        except Exception as e2:
+            print(f"⚠️ Thumbnail generation failed: {e2}")
 
 def download_sfx(brief=None):
     audio_api = base64.b64decode("aHR0cHM6Ly9waXhhYmF5LmNvbS9hcGkvYXVkaW8v").decode("utf-8")
