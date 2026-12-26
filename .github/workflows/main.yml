@@ -34,6 +34,10 @@ on:
         description: 'Override Kaggle polling timeout minutes (default 25)'
         required: false
         default: ''
+      kaggle_queue_timeout_min:
+        description: 'Fail fast if Kaggle stays QUEUED longer than N min (default 5)'
+        required: false
+        default: ''
 
 permissions:
   contents: write   # needed so the workflow can commit topic_history.json etc back to the repo
@@ -134,6 +138,7 @@ jobs:
           KAGGLE_NUM_STEPS: ${{ inputs.kaggle_num_steps || '42' }}
           KAGGLE_NUM_FRAMES: '65'
           KAGGLE_TIMEOUT_MIN: ${{ inputs.kaggle_timeout_min || '25' }}
+          KAGGLE_QUEUE_TIMEOUT_MIN: ${{ inputs.kaggle_queue_timeout_min || '5' }}
         run: |
           set -o pipefail
           python generator.py 2>&1 | tee generator_run.log

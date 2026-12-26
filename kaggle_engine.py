@@ -362,6 +362,7 @@ def generate_kaggle_scenes(
     scene_specs: Sequence[dict],
     timeout_min: Optional[int] = None,
     poll_interval: int = 20,
+    queue_timeout_min: Optional[float] = None,
 ) -> Dict[int, str]:
     """Push and run a batch of 9:16 LTX-Video I2V scenes on Kaggle GPU T4 x2.
 
@@ -385,6 +386,14 @@ def generate_kaggle_scenes(
     num_steps = int(os.environ.get("KAGGLE_NUM_STEPS", "42"))
     guidance = float(os.environ.get("KAGGLE_GUIDANCE_SCALE", "3.0"))
     max_wait_min = timeout_min if timeout_min is not None else int(os.environ.get("KAGGLE_TIMEOUT_MIN", "25"))
+    if queue_timeout_min is not None:
+        queue_wait_min = float(queue_timeout_min)
+    else:
+        raw_qt = (os.environ.get("KAGGLE_QUEUE_TIMEOUT_MIN") or "5").strip()
+        try:
+            queue_wait_min = float(raw_qt)
+        except ValueError:
+            queue_wait_min = 5.0
 
     scene_items = []
     targets_by_idx: Dict[int, str] = {}
@@ -471,7 +480,10 @@ def generate_kaggle_scenes(
             logger.warning("Kaggle kernels_push failed: %s", e)
             return {}
 
-        deadline = time.time() + max_wait_min * 60
+        start_ts = time.time()
+        deadline = start_ts + max_wait_min * 60
+        queue_deadline = (start_ts + queue_wait_min * 60) if queue_wait_min > 0 else None
+        started_running = False
         last_status = ""
         while time.time() < deadline:
             try:
@@ -480,10 +492,25 @@ def generate_kaggle_scenes(
                 if st != last_status:
                     logger.info("Kaggle kernel %s status: %s", kernel_id, st)
                     last_status = st
+                if st in {"RUNNING", "COMPLETE"}:
+                    started_running = True
                 if st == "COMPLETE":
                     break
                 if st in {"ERROR", "CANCEL_REQUESTED", "CANCEL_ACKNOWLEDGED"}:
                     logger.warning("Kaggle kernel %s stopped (%s): %s", kernel_id, st, _failure_message(resp))
+                    return {}
+                if (
+                    not started_running
+                    and queue_deadline is not None
+                    and st in {"QUEUED", "PENDING", ""}
+                    and time.time() >= queue_deadline
+                ):
+                    logger.warning(
+                        "Kaggle kernel %s remained %s for > %g min; failing fast to stock/parallax fallback.",
+                        kernel_id,
+                        st or "QUEUED",
+                        queue_wait_min,
+                    )
                     return {}
             except Exception as e:
                 logger.warning("Kaggle status poll warning: %s", e)

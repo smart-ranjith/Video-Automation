@@ -149,6 +149,118 @@ class KaggleEngineTests(unittest.TestCase):
             self.assertEqual(pushed_meta["polled_kernel"], "sgrfacts/videofactory-ltx-worker")
             self.assertTrue(pushed_meta["script_exists"])
 
+    def test_generate_kaggle_scenes_queue_fail_fast(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            kf0 = os.path.join(tmp, "kf0.jpg")
+            Image.new("RGB", (540, 960), (40, 60, 120)).save(kf0)
+            out0 = os.path.join(tmp, "media", "clip_0.mp4")
+
+            calls = {"status": 0, "output": 0}
+
+            class FakeStatus:
+                status = types.SimpleNamespace(name="QUEUED")
+                failure_message = ""
+
+            class FakeApi:
+                def __init__(self):
+                    self.config_values = {"username": "sgrfacts"}
+
+                def authenticate(self):
+                    return None
+
+                def kernels_push(self, folder, timeout=None, acc=None, no_run=False):
+                    return None
+
+                def kernels_status(self, kernel):
+                    calls["status"] += 1
+                    return FakeStatus()
+
+                def kernels_output(self, kernel, path, file_pattern=None, force=False, quiet=True):
+                    calls["output"] += 1
+                    return [], ""
+
+            fake_mod = types.ModuleType("kaggle.api.kaggle_api_extended")
+            fake_mod.KaggleApi = FakeApi
+
+            clock = [1000.0]
+
+            def fake_time():
+                return clock[0]
+
+            def fake_sleep(secs):
+                clock[0] += 180.0  # advance 3 min per poll
+
+            specs = [
+                {"index": 0, "prompt": "forest", "visual_theme": "dark", "keyframe_path": kf0, "out_path": out0},
+            ]
+            with mock.patch.dict(os.environ, {"KAGGLE_USERNAME": "sgrfacts", "KAGGLE_KEY": "secret", "ENABLE_KAGGLE_VIDEO": "true"}):
+                with mock.patch.dict(sys.modules, {"kaggle.api.kaggle_api_extended": fake_mod}):
+                    with mock.patch("kaggle_engine.time.time", side_effect=fake_time):
+                        with mock.patch("kaggle_engine.time.sleep", side_effect=fake_sleep):
+                            res = kaggle_engine.generate_kaggle_scenes(
+                                specs, timeout_min=25, poll_interval=20, queue_timeout_min=5
+                            )
+
+            self.assertEqual(res, {})
+            self.assertEqual(calls["output"], 0)
+            self.assertEqual(calls["status"], 3)  # 1000s (0m) -> 1180s (3m) -> 1360s (6m > 5m fail-fast)
+
+    def test_generate_kaggle_scenes_running_ignores_queue_timeout(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            kf0 = os.path.join(tmp, "kf0.jpg")
+            Image.new("RGB", (540, 960), (40, 60, 120)).save(kf0)
+            out0 = os.path.join(tmp, "media", "clip_0.mp4")
+
+            statuses = iter(["QUEUED", "RUNNING", "RUNNING", "COMPLETE"])
+
+            class FakeStatus:
+                def __init__(self, s):
+                    self.status = types.SimpleNamespace(name=s)
+                    self.failure_message = ""
+
+            class FakeApi:
+                def __init__(self):
+                    self.config_values = {"username": "sgrfacts"}
+
+                def authenticate(self):
+                    return None
+
+                def kernels_push(self, folder, timeout=None, acc=None, no_run=False):
+                    return None
+
+                def kernels_status(self, kernel):
+                    return FakeStatus(next(statuses))
+
+                def kernels_output(self, kernel, path, file_pattern=None, force=False, quiet=True):
+                    with open(os.path.join(path, "kaggle_scene_0.mp4"), "wb") as f:
+                        f.write(b"MP4DATA" * 10_000)
+                    return [], ""
+
+            fake_mod = types.ModuleType("kaggle.api.kaggle_api_extended")
+            fake_mod.KaggleApi = FakeApi
+
+            clock = [1000.0]
+
+            def fake_time():
+                return clock[0]
+
+            def fake_sleep(secs):
+                clock[0] += 360.0  # advance 6 min per poll (> 5m queue_timeout, < 25m timeout)
+
+            specs = [
+                {"index": 0, "prompt": "forest", "visual_theme": "dark", "keyframe_path": kf0, "out_path": out0},
+            ]
+            with mock.patch.dict(os.environ, {"KAGGLE_USERNAME": "sgrfacts", "KAGGLE_KEY": "secret", "ENABLE_KAGGLE_VIDEO": "true"}):
+                with mock.patch.dict(sys.modules, {"kaggle.api.kaggle_api_extended": fake_mod}):
+                    with mock.patch("kaggle_engine.time.time", side_effect=fake_time):
+                        with mock.patch("kaggle_engine.time.sleep", side_effect=fake_sleep):
+                            res = kaggle_engine.generate_kaggle_scenes(
+                                specs, timeout_min=25, poll_interval=20, queue_timeout_min=5
+                            )
+
+            self.assertEqual(set(res.keys()), {0})
+            self.assertTrue(os.path.isfile(out0))
+
     def test_generator_kaggle_hero_clip_wiring_and_skip(self):
         class AnyObj:
             def __init__(self, *args, **kwargs):
