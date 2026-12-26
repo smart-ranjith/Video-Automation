@@ -28,6 +28,12 @@ class KaggleEngineTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {"KAGGLE_SCENE_INDICES": "0, 2, 6, 99, bad"}):
             self.assertEqual(kaggle_engine.resolve_kaggle_scene_indices(8), (0, 2, 6))
 
+        with mock.patch.dict(os.environ, {"KAGGLE_SCENE_INDICES": "all"}):
+            self.assertEqual(kaggle_engine.resolve_kaggle_scene_indices(8), (0, 1, 2, 3, 4, 5, 6, 7))
+
+        with mock.patch.dict(os.environ, {"KAGGLE_SCENE_INDICES": "*"}):
+            self.assertEqual(kaggle_engine.resolve_kaggle_scene_indices(4), (0, 1, 2, 3))
+
     def test_credential_detection_and_kgat_promotion(self):
         env_clean = {
             k: v

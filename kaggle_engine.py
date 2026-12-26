@@ -239,10 +239,12 @@ def is_kaggle_available() -> bool:
 
 
 def resolve_kaggle_scene_indices(total_scenes: int) -> Tuple[int, ...]:
-    """Parse KAGGLE_SCENE_INDICES (default '0,3') and clamp to valid scene bounds."""
-    raw = os.environ.get("KAGGLE_SCENE_INDICES", "")
+    """Parse KAGGLE_SCENE_INDICES ('0,3' default, or 'all'/'*' for every scene)."""
+    raw = os.environ.get("KAGGLE_SCENE_INDICES", "").strip()
+    if raw.lower() in {"all", "*"}:
+        return tuple(range(max(0, total_scenes)))
     indices: List[int] = []
-    if raw.strip():
+    if raw:
         for part in raw.split(","):
             part = part.strip()
             if part.isdigit():

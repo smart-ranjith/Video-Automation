@@ -109,7 +109,7 @@ def _crop_cover_vertical(img: PIL.Image.Image, width: int = 1080, height: int = 
     return img.resize((width, height), PIL.Image.LANCZOS)
 
 
-def _fetch_pexels_portrait(queries: list[str], out_path: str) -> bool:
+def _fetch_pexels_portrait(queries: list[str], out_path: str, pick_offset: int = 0) -> bool:
     api_key = os.environ.get("PEXELS_API_KEY")
     if not api_key:
         return False
@@ -118,13 +118,14 @@ def _fetch_pexels_portrait(queries: list[str], out_path: str) -> bool:
             r = requests.get(
                 "https://api.pexels.com/v1/search",
                 headers={"Authorization": api_key},
-                params={"query": q, "orientation": "portrait", "per_page": 3},
+                params={"query": q, "orientation": "portrait", "per_page": 8},
                 timeout=15,
             )
             if r.status_code == 200:
                 photos = r.json().get("photos") or []
                 if photos:
-                    src = photos[0]["src"].get("large2x") or photos[0]["src"].get("portrait") or photos[0]["src"].get("original")
+                    chosen = photos[pick_offset % len(photos)]
+                    src = chosen["src"].get("large2x") or chosen["src"].get("portrait") or chosen["src"].get("original")
                     img_r = requests.get(src, timeout=20)
                     if img_r.status_code == 200 and len(img_r.content) > 20000:
                         with open(out_path, "wb") as f:

@@ -967,8 +967,23 @@ def _quality_gate_rewrite_if_needed(data, tags_string, strategy=None):
 
 
 def _finalize_script_package(data, tags_string, strategy):
-    """Run pre-render Hook/SEO critic gate, lint title+thumbnail, and save cliffhanger if set."""
+    """Run pre-render Hook/SEO critic gate, backfill missing scene prompts, lint title+thumbnail, and save cliffhanger."""
     data = _quality_gate_rewrite_if_needed(data, tags_string, strategy=strategy)
+    if not isinstance(data.get("image_prompts"), list) or not [p for p in data.get("image_prompts") or [] if str(p).strip()]:
+        theme = (data.get("visual_theme") or "dark cinematic documentary").strip()
+        title_clean = (data.get("title") or "unsolved mystery").replace("#Shorts", "").strip()
+        raw_queries = [str(q).strip() for q in (data.get("video_queries") or []) if str(q).strip()]
+        sents = [s.strip() for s in (data.get("script") or "").replace("?", ".").replace("!", ".").split(".") if s.strip()]
+        fallback_prompts = []
+        for idx in range(8):
+            beat = raw_queries[idx] if idx < len(raw_queries) else (sents[idx % len(sents)] if sents else title_clean)
+            fallback_prompts.append(
+                f"{beat}, {theme}, dramatic vertical 9:16 composition, moody shadows, ultra-detailed photorealistic cinematography"
+            )
+        data["image_prompts"] = fallback_prompts
+        print("ℹ️ Backfilled missing 'image_prompts' from script beats (8 vertical scenes).")
+    if not isinstance(data.get("video_queries"), list) or not data.get("video_queries"):
+        data["video_queries"] = [" ".join(str(p).split()[:4]) for p in data["image_prompts"]]
     data["title"], data["thumbnail_text"] = lint_title_thumbnail_pair(data.get("title", ""), data.get("thumbnail_text", ""))
     h_score, h_props = score_script_hook(data.get("script", ""))
     print(f"🎯 CineMind Final Hook Retention Score: {h_score}/100 {h_props}")
@@ -1572,8 +1587,14 @@ def _populate_kaggle_hero_clips(image_prompts, visual_theme, pol_api, skip_indic
             # Pexels portrait keyframe fallback so Scene 3 doesn't silently skip Kaggle LTX-Video
             try:
                 from tools.thumbnail_engine import _fetch_pexels_portrait, _crop_cover_vertical
-                q_cand = [q_list[idx]] if idx < len(q_list) and q_list[idx] else [visual_theme or "dark cinematic mystery"]
-                if _fetch_pexels_portrait(q_cand, kf_path):
+                q_cand = []
+                if idx < len(q_list) and q_list[idx]:
+                    q_cand.append(q_list[idx])
+                q_short = " ".join(str(image_prompts[idx]).split()[:3])
+                if q_short and q_short not in q_cand:
+                    q_cand.append(q_short)
+                q_cand.append(visual_theme or "dark cinematic mystery")
+                if _fetch_pexels_portrait(q_cand, kf_path, pick_offset=idx):
                     _crop_cover_vertical(PIL.Image.open(kf_path).convert("RGB"), 768, 1344).save(kf_path, quality=92)
                     ok_kf = True
                     print(f"   📸 Scene {idx}: Pexels portrait keyframe acquired for Kaggle LTX-Video.")
@@ -1615,7 +1636,7 @@ def download_visual_media(image_prompts, video_queries=None, visual_theme="", ai
     """Fetch a hybrid of real HD stock videos (.mp4) and custom AI parallax visuals (.jpg)."""
     print("🎬 Sourcing Hybrid Stock Videos + Custom AI Parallax Keyframes...")
     for stale in os.listdir("media"):
-        if (stale.startswith("clip_") or stale.startswith("kaggle_keyframe_")) and stale.endswith((".mp4", ".jpg")):
+        if stale == ".kaggle_clip_2" or ((stale.startswith("clip_") or stale.startswith("kaggle_keyframe_")) and stale.endswith((".mp4", ".jpg"))):
             try:
                 os.remove(os.path.join("media", stale))
             except OSError:
@@ -1653,6 +1674,9 @@ def download_visual_media(image_prompts, video_queries=None, visual_theme="", ai
         image_prompts, visual_theme, pol_api, skip_indices=pre_handled_videos, video_queries=queries
     )
     pre_handled_videos.update(kaggle_ready)
+    if 2 in kaggle_ready:
+        with open(os.path.join("media", ".kaggle_clip_2"), "w", encoding="utf-8") as _kf2:
+            _kf2.write("kaggle")
 
     for index, prompt in enumerate(image_prompts):
         mp4_path = f"media/clip_{index}.mp4"
@@ -2962,14 +2986,17 @@ async def main():
             os.remove(hf_sentinel)
         except OSError:
             pass
-    try:
-        from tools.hyperframes_bridge import maybe_render_hybrid_scene
-        hf_out = maybe_render_hybrid_scene(content, brief=brief, out_path="media/clip_2.mp4", duration=2.6, fps=24)
-        if hf_out and os.path.exists(hf_out):
-            with open(hf_sentinel, "w", encoding="utf-8") as _sf:
-                _sf.write("hyperframes")
-    except Exception as _hf_err:
-        print(f"⚠️ HyperFrames hybrid scene skipped: {_hf_err}")
+    if os.path.exists(os.path.join("media", ".kaggle_clip_2")):
+        print("ℹ️ Scene 2 already generated by Kaggle LTX-Video; preserving full-Kaggle scene lineup.")
+    else:
+        try:
+            from tools.hyperframes_bridge import maybe_render_hybrid_scene
+            hf_out = maybe_render_hybrid_scene(content, brief=brief, out_path="media/clip_2.mp4", duration=2.6, fps=24)
+            if hf_out and os.path.exists(hf_out):
+                with open(hf_sentinel, "w", encoding="utf-8") as _sf:
+                    _sf.write("hyperframes")
+        except Exception as _hf_err:
+            print(f"⚠️ HyperFrames hybrid scene skipped: {_hf_err}")
     
     # Corrected High-CTR Thumbnail generation (runs BEFORE video assembly and YouTube upload)
     # Linted via YouTube Packaging Linter: Rule of 3 + 10% Zoom Test + Dual A/B variants

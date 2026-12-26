@@ -19,9 +19,21 @@ on:
         required: false
         default: ''
       enable_kaggle_video:
-        description: 'Render 2-3 hero 9:16 scenes on Kaggle GPU T4 x2 when Kaggle secrets exist'
+        description: 'Render hero 9:16 scenes on Kaggle GPU T4 x2 when Kaggle secrets exist'
         required: false
         default: 'true'
+      kaggle_scene_indices:
+        description: 'Scene indices for Kaggle AI video (e.g. 0,3 or all)'
+        required: false
+        default: ''
+      kaggle_num_steps:
+        description: 'Override LTX-Video inference steps (default 42)'
+        required: false
+        default: ''
+      kaggle_timeout_min:
+        description: 'Override Kaggle polling timeout minutes (default 25)'
+        required: false
+        default: ''
 
 permissions:
   contents: write   # needed so the workflow can commit topic_history.json etc back to the repo
@@ -99,7 +111,7 @@ jobs:
           
       - name: Run Video Generator Engine
         if: steps.trigger_gate.outputs.should_run == 'true'
-        timeout-minutes: 65
+        timeout-minutes: 85
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
@@ -118,7 +130,10 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-          KAGGLE_SCENE_INDICES: ${{ vars.KAGGLE_SCENE_INDICES || '0,3' }}
+          KAGGLE_SCENE_INDICES: ${{ inputs.kaggle_scene_indices || vars.KAGGLE_SCENE_INDICES || '0,3' }}
+          KAGGLE_NUM_STEPS: ${{ inputs.kaggle_num_steps || '42' }}
+          KAGGLE_NUM_FRAMES: '65'
+          KAGGLE_TIMEOUT_MIN: ${{ inputs.kaggle_timeout_min || '25' }}
         run: |
           set -o pipefail
           python generator.py 2>&1 | tee generator_run.log
