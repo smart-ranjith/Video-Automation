@@ -130,10 +130,10 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
-          KAGGLE_SCENE_INDICES: ${{ inputs.kaggle_scene_indices || vars.KAGGLE_SCENE_INDICES || '0,3' }}
-          KAGGLE_NUM_STEPS: ${{ inputs.kaggle_num_steps || '42' }}
-          KAGGLE_NUM_FRAMES: '65'
-          KAGGLE_TIMEOUT_MIN: ${{ inputs.kaggle_timeout_min || '25' }}
+          KAGGLE_SCENE_INDICES: ${{ inputs.kaggle_scene_indices || 'all' }}
+          KAGGLE_NUM_STEPS: ${{ inputs.kaggle_num_steps || '25' }}
+          KAGGLE_NUM_FRAMES: '49'
+          KAGGLE_TIMEOUT_MIN: ${{ inputs.kaggle_timeout_min || '55' }}
         run: |
           set -o pipefail
           python generator.py 2>&1 | tee generator_run.log
