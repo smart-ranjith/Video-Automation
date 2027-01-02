@@ -5,7 +5,7 @@
   "checks": {
     "strong_hook": {
       "passed": false,
-      "detail": "verdict=39/100 (WEAK), weakest=CURIOSITY",
+      "detail": "verdict=30/100 (WEAK), weakest=CURIOSITY",
       "fix": "cut the half of the sentence that answers itself"
     },
     "steady_pacing": {
@@ -30,7 +30,7 @@
     },
     "render_ready": {
       "passed": true,
-      "detail": "final_short.mp4: 37.93 MB",
+      "detail": "final_short.mp4: 31.04 MB",
       "fix": ""
     }
   }
